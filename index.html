@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zone Reaction">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0d12">
+<title>Zone Reaction · Multi-Asset</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAE6UlEQVR4nO3dy3EbOxhEYeiWdy5vnIKiUCCKUoEoCuVyF6hiTdlual4AuoHzbf0QBjj8h6Jp6uXnr98F+Jf/Ri8AvogDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFA+jF6AcN8fbzt/82v75/tVmLrZZ0PjDtUw3OLtDJ5HDcGoUwcypxxdGjib/NVMlscQ7LYmimReeIYnsXWHInMEIdVFlvpiWTHYZvFVm4iqXFEZLGVmEjkK6RxZZTMNefFkbjLVdzKk24rt2/uzlE/6usOFxPHLSd0y6n4rKS1jDgunkejk/Bc1Y0C4jh9Bt1233+F57jHcW7fh2x60FJ3so7jxHYP3+vENSu+cRzdZastjl78g+nrHOmbe3Q9ni+BOMaRXkY1QR92t5X53tqZe0VekyN3H584tE6r+eEVx34pZVRZq30wimP/gyZxr/ev2Wd4uMQxdxlVXB8WcaxQRpXVh0UcO6WXUQVdxfg4dj5Egvb0W6PeR3LU+Dhga3AcC46NKmJ4BEyO+cqo/K9rZBx7Hhb+O3jFnqsbODwCJgdGGRYHY6NyHh5MDkhj4mBsbNkODyYHJNM41hkblef1Dvg0weGvCv/tn0tyO7Cvj7fOS1r3oybLd5k+ftWtkm4cbysdDuPr423/ADv0m08zTNAxjtbOnbTh3bC13nGM3eKLM6DPCHm+gJ5fzm5ytJuud+1suxNyu7PYxQEfq8Rx78N9kecfS8TR4ixX6KNrHCtsaGs999BrcrR4RtZuN1v8zVbPSb3igBXigDR5HK3v0HM/i5o8DlxBHJCIAxJxQCIOSMQBafI4Wr/gaPWC5u0mjwNXEAckrziy/ikr658JT+gax9x36D567qHX5GikxYauEPoScZS7z3KFMso6ceAEuzj83/jv/58n7tI7jrED+fX988oCLv7x6zp/dbvJ0cG5LV7kecaWYxx9/tfy/sPuMzDc7ill8Y9geBx5xOdz9Dcgjtf3T7dHSUQH/RfpeFspljO2Kc/rNY0DDsbEYfvhikPYfvAmkwPSsDgYHpXt2ChMDjwxMg6Gh/PYKBGTY9Y+/K9rcBwRP82qhYifXxYwOTDK+DgWHB4RY6M4xLHfHH0EXYVFHFk/xPuKrB/MbhFHWaOPrDKKTxxl9j7iyihWcRyS1UfWah+84jj0oEnZ8UPr9BkbpZSXn79+j17Dn46eutWGbqVfiNfkqI7ukecISS+jeMZR8vuYoIzieVt5OHHkw3c5cc2KdRzl7EgYst1BS93JPY5y4ZbRbd/9V3hOQBzl8lOKRmfguaobZcRRbnrKect5+KyktZg4SoNvSUa9WyCijJIVR+X2XeshKVlUpq9zPJG1v1txK8+LowTucslcc95tZSviFpOYRZUdR2WbSG4W1QxxVFaJpGdRzRNHNTyRObKoZoujGpLITFlUc8bx0Oez51p/iVEmj2PrxlAmDmJroTj+kPvWzm7WjQPfinyFFH0QByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARB6T/AVP7rzPAKRkgAAAAAElFTkSuQmCC">
+<style>
+  :root {
+    --bg: #060910;
+    --panel: #0b111c;
+    --panel2: #0e1626;
+    --border: #1c2c44;
+    --text: #eaf6ff;
+    --muted: #6e8caa;
+    --neon-blue: #22e0ff;
+    --neon-blue-glow: rgba(34,224,255,0.55);
+    --neon-green: #39ff9d;
+    --neon-green-glow: rgba(57,255,157,0.5);
+    --accent: var(--neon-blue);
+    --demand: var(--neon-green);
+    --demand-bg: rgba(57,255,157,0.10);
+    --supply: #ff3d81;
+    --supply-bg: rgba(255,61,129,0.10);
+    --danger: #ff3d5a;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    height: 100%; overflow-x: hidden;
+  }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(34,224,255,0.12), transparent 45%),
+      radial-gradient(circle at 88% 12%, rgba(57,255,157,0.10), transparent 42%),
+      linear-gradient(180deg, #060910, #04060b 60%);
+    background-attachment: fixed;
+    position: relative;
+  }
+  body:before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(34,224,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,224,255,0.035) 1px, transparent 1px);
+    background-size: 34px 34px;
+    animation: gridDrift 22s linear infinite;
+  }
+  @keyframes gridDrift { 0% { background-position: 0 0, 0 0; } 100% { background-position: 34px 34px, 34px 34px; } }
+
+  #app { display: flex; flex-direction: column; min-height: 100vh; position: relative; z-index: 1; }
+  header {
+    padding: calc(14px + var(--safe-top)) 16px 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: rgba(6,9,16,0.85); backdrop-filter: blur(12px);
+    z-index: 10;
+  }
+  header h1 {
+    font-size: 18px; margin: 0; font-weight: 800; letter-spacing: 0.2px;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 6px rgba(34,224,255,0.35));
+  }
+  header .sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .pill {
+    font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  .pill.ok { color: var(--neon-green); background: var(--demand-bg); border-color: rgba(57,255,157,0.4); box-shadow: 0 0 10px rgba(57,255,157,0.2); }
+  .pill.locked { color: var(--danger); background: rgba(255,61,90,0.12); border-color: rgba(255,61,90,0.4); box-shadow: 0 0 10px rgba(255,61,90,0.18); }
+
+  select.instrument-select {
+    width: auto; background: transparent; border: none; color: var(--muted); font-size: 13px; font-weight: 600;
+    padding: 2px 16px 2px 0; margin-top: 1px; -webkit-appearance: none; appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: right 5px top 55%, right 0px top 55%;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  }
+  select.instrument-select:focus { outline: none; }
+
+  main { flex: 1; padding: 16px 16px calc(96px + var(--safe-bottom)); max-width: 560px; margin: 0 auto; width: 100%; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fade .15s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px);} to { opacity:1; transform: translateY(0);} }
+
+  .card {
+    background: linear-gradient(180deg, rgba(14,22,38,0.9), rgba(9,13,22,0.9));
+    border: 1px solid var(--border); border-radius: 18px;
+    padding: 16px; margin-bottom: 14px; position: relative; overflow: hidden;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+  }
+  .card:before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); opacity: 0.55;
+  }
+  .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.1px; color: var(--neon-blue); margin: 0 0 12px; font-weight: 700; text-shadow: 0 0 8px rgba(34,224,255,0.22); }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row + .row { margin-top: 10px; }
+  label { font-size: 14px; color: var(--muted); }
+  .field { flex: 1; }
+  .field label { display: block; margin-bottom: 6px; font-size: 13px; }
+  input[type=number], input[type=text], select, textarea {
+    width: 100%; background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 11px 12px; font-size: 16px; font-family: inherit;
+  }
+  textarea { resize: vertical; min-height: 80px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--neon-blue); box-shadow: 0 0 0 3px rgba(34,224,255,0.12); }
+
+  input[type=file] {
+    width: 100%; background: var(--panel2); border: 1.5px dashed rgba(34,224,255,0.4); color: var(--muted);
+    border-radius: 12px; padding: 14px 12px; font-size: 14px; font-family: inherit;
+  }
+
+  .segmented { display: flex; background: var(--panel2); border-radius: 12px; padding: 3px; border: 1px solid var(--border); }
+  .segmented button {
+    flex: 1; padding: 10px 4px; border: none; background: transparent; color: var(--muted);
+    font-size: 14px; font-weight: 700; border-radius: 9px; font-family: inherit; transition: all .2s ease;
+  }
+  .segmented button.active { background: rgba(34,224,255,0.09); color: var(--neon-blue); box-shadow: inset 0 0 0 1px rgba(34,224,255,0.4), 0 0 12px rgba(34,224,255,0.22); }
+  .segmented button.active[data-v=bullish] { color: var(--neon-green); background: rgba(57,255,157,0.09); box-shadow: inset 0 0 0 1px rgba(57,255,157,0.4), 0 0 12px rgba(57,255,157,0.22); }
+  .segmented button.active[data-v=bearish] { color: var(--supply); background: rgba(255,61,129,0.09); box-shadow: inset 0 0 0 1px rgba(255,61,129,0.4), 0 0 12px rgba(255,61,129,0.22); }
+
+  .slider-row { margin-top: 4px; }
+  input[type=range] { width: 100%; accent-color: var(--neon-blue); }
+  .slider-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ---- read-only market snapshot (AI-populated) ---- */
+  .market-read { display: flex; gap: 10px; }
+  .mr-stat { flex: 1; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+  .mr-stat .k { font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+  .mr-stat .v { font-size: 18px; font-weight: 800; margin-top: 4px; color: var(--text); }
+  .mr-stat.bias-bullish .v { color: var(--neon-green); text-shadow: 0 0 8px rgba(57,255,157,0.4); }
+  .mr-stat.bias-bearish .v { color: var(--supply); text-shadow: 0 0 8px rgba(255,61,129,0.4); }
+  .mr-stat.bias-ranging .v { color: var(--muted); }
+  .strength-wrap { margin-top: 12px; }
+  .strength-bar { height: 8px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--border); overflow: hidden; margin-top: 6px; }
+  .strength-bar .fill { height: 100%; background: linear-gradient(90deg, var(--neon-blue), var(--neon-green)); box-shadow: 0 0 10px rgba(34,224,255,0.5); transition: width .3s ease; }
+
+  /* ---- read-only confirmation chips (AI/auto-check populated) ---- */
+  .confirm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .confirm-chip {
+    display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--panel2); font-size: 12.5px; color: var(--muted); transition: all .2s ease;
+  }
+  .confirm-chip.met { border-color: rgba(57,255,157,0.45); color: var(--text); box-shadow: 0 0 10px rgba(57,255,157,0.15); }
+  .confirm-chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+  .confirm-chip.met .dot { background: var(--neon-green); box-shadow: 0 0 8px rgba(57,255,157,0.85); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 13px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel2);
+    color: var(--text); font-size: 15px; font-weight: 700; font-family: inherit; width: 100%; transition: all .2s ease;
+  }
+  .btn.primary {
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-green)); color: #04121a; border: none;
+    box-shadow: 0 0 16px rgba(34,224,255,0.35), 0 0 30px rgba(57,255,157,0.18);
+  }
+  .btn.primary:active { transform: scale(0.98); }
+  .btn.primary.loading { animation: neonPulseBtn 1.1s ease-in-out infinite; }
+  .btn:disabled { opacity: 0.55; }
+  @keyframes neonPulseBtn {
+    0%, 100% { box-shadow: 0 0 16px rgba(34,224,255,0.35), 0 0 30px rgba(57,255,157,0.18); }
+    50% { box-shadow: 0 0 28px rgba(34,224,255,0.65), 0 0 46px rgba(57,255,157,0.35); }
+  }
+  .btn.danger { background: rgba(255,61,90,0.12); color: var(--danger); border-color: rgba(255,61,90,0.4); }
+  .btn.ghost { background: transparent; border-color: rgba(34,224,255,0.3); color: var(--neon-blue); }
+  .btn.small { width: auto; padding: 8px 12px; font-size: 13px; }
+  .btn-row { display: flex; gap: 10px; }
+  .btn-row .btn { flex: 1; }
+
+  .result {
+    border-radius: 18px; padding: 20px; text-align: center; border: 1px solid var(--border); transition: all .3s ease;
+  }
+  .result.enter { background: linear-gradient(180deg, rgba(57,255,157,0.10), rgba(10,16,28,0.5)); border-color: rgba(57,255,157,0.45); animation: resultGlowGreen 2.4s ease-in-out infinite; }
+  .result.enter.sell-glow { background: linear-gradient(180deg, rgba(255,61,129,0.10), rgba(10,16,28,0.5)); border-color: rgba(255,61,129,0.45); animation: resultGlowPink 2.4s ease-in-out infinite; }
+  @keyframes resultGlowGreen { 0%, 100% { box-shadow: 0 0 18px rgba(57,255,157,0.16); } 50% { box-shadow: 0 0 34px rgba(57,255,157,0.32); } }
+  @keyframes resultGlowPink { 0%, 100% { box-shadow: 0 0 18px rgba(255,61,129,0.16); } 50% { box-shadow: 0 0 34px rgba(255,61,129,0.32); } }
+  .result.wait { background: var(--panel2); }
+  .result.pending { background: linear-gradient(180deg, rgba(34,224,255,0.10), rgba(10,16,28,0.5)); border-color: rgba(34,224,255,0.45); animation: resultGlowBlue 2.4s ease-in-out infinite; }
+  @keyframes resultGlowBlue { 0%, 100% { box-shadow: 0 0 18px rgba(34,224,255,0.16); } 50% { box-shadow: 0 0 34px rgba(34,224,255,0.32); } }
+  .result .verdict { font-size: 23px; font-weight: 800; letter-spacing: -0.3px; }
+  .result.enter .verdict { color: var(--neon-green); text-shadow: 0 0 12px rgba(57,255,157,0.5); }
+  .result.enter .verdict.sell { color: var(--supply); text-shadow: 0 0 12px rgba(255,61,129,0.5); }
+  .result .verdict.pending-verdict { color: var(--neon-blue); text-shadow: 0 0 12px rgba(34,224,255,0.5); }
+  .result .lot { font-size: 15px; color: var(--text); margin-top: 6px; font-weight: 700; }
+  .result .why { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  .plan { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
+  .plan .item { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .plan .item .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .plan .item .v { font-size: 15px; font-weight: 800; margin-top: 2px; }
+
+  /* ---- "levels to watch" proposed-order previews (not confirmed) ---- */
+  .watch-list { margin-top: 4px; text-align: left; }
+  .watch-item { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+  .watch-item.demand { border-color: rgba(57,255,157,0.25); }
+  .watch-item.supply { border-color: rgba(255,61,129,0.25); }
+  .watch-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+  .watch-head .dir-badge { font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px; text-transform: uppercase; }
+  .watch-item.demand .dir-badge { background: var(--neon-green); color: #04160d; }
+  .watch-item.supply .dir-badge { background: var(--supply); color: #24041a; }
+  .watch-range { font-weight: 700; color: var(--text); }
+  .watch-dist { margin-left: auto; color: var(--muted); font-size: 11.5px; }
+  .watch-plan { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 8px; font-size: 12px; color: var(--text); }
+  .watch-plan span { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 3px 8px; }
+
+  /* ---- live watch tab ---- */
+  .live-checklist { display: flex; flex-direction: column; gap: 6px; }
+  .live-check-item { display: flex; align-items: center; gap: 10px; background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .live-check-item input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--neon-blue); flex-shrink: 0; }
+  .live-check-item span:nth-child(2) { flex: 1; }
+  .live-cadence { font-size: 11px; color: var(--muted); }
+  #liveStatusDot.watching { background: var(--neon-green); box-shadow: 0 0 8px rgba(57,255,157,0.85); animation: liveDotPulse 1.6s ease-in-out infinite; }
+  #liveStatusDot.error { background: var(--danger); box-shadow: 0 0 8px rgba(255,61,90,0.7); }
+  @keyframes liveDotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .log-item { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; background: var(--panel2); font-size: 12.5px; }
+  .log-item .log-top { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; }
+  .log-item .log-note { margin-top: 4px; color: var(--text); }
+  .log-item.signal { border-color: rgba(57,255,157,0.4); box-shadow: 0 0 10px rgba(57,255,157,0.12); }
+  .log-item.signal .log-note { color: var(--neon-green); font-weight: 700; }
+  .log-item.error { border-color: rgba(255,61,90,0.35); }
+  .log-item.error .log-note { color: var(--danger); }
+
+  .zone-chip {
+    display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; margin-bottom: 8px;
+    border: 1px solid var(--border);
+  }
+  .zone-chip.demand { background: var(--demand-bg); border-color: rgba(57,255,157,0.35); box-shadow: 0 0 10px rgba(57,255,157,0.08); }
+  .zone-chip.supply { background: var(--supply-bg); border-color: rgba(255,61,129,0.35); box-shadow: 0 0 10px rgba(255,61,129,0.08); }
+  .zone-chip .dir-badge {
+    font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px; text-transform: uppercase;
+  }
+  .zone-chip.demand .dir-badge { background: var(--neon-green); color: #04160d; }
+  .zone-chip.supply .dir-badge { background: var(--supply); color: #24041a; }
+  .zone-chip .info { flex: 1; min-width: 0; }
+  .zone-chip .info .range { font-weight: 700; font-size: 14px; }
+  .zone-chip .info .label { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .zone-chip .del { background: none; border: none; color: var(--muted); font-size: 20px; padding: 4px 8px; line-height: 1; }
+  .empty { text-align: center; color: var(--muted); font-size: 14px; padding: 20px 0; }
+
+  details { margin-top: 4px; }
+  details > summary { cursor: pointer; font-size: 13px; color: var(--neon-blue); font-weight: 600; padding: 6px 0; list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary:before { content: "▸ "; }
+  details[open] > summary:before { content: "▾ "; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+  nav.tabbar {
+    position: fixed; bottom: 0; left: 0; right: 0; display: flex;
+    background: rgba(6,9,16,0.9); backdrop-filter: blur(16px); border-top: 1px solid var(--border);
+    padding: 8px 8px calc(8px + var(--safe-bottom));
+    z-index: 20;
+  }
+  nav.tabbar button {
+    flex: 1; background: none; border: none; color: var(--muted); font-family: inherit;
+    font-size: 11px; font-weight: 700; padding: 6px 0 2px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    transition: color .2s ease;
+  }
+  nav.tabbar button .icon { font-size: 20px; }
+  nav.tabbar button.active { color: var(--neon-blue); text-shadow: 0 0 10px rgba(34,224,255,0.55); }
+
+  .badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 20px; background: var(--panel2); color: var(--muted); border: 1px solid var(--border); }
+  .toast {
+    position: fixed; left: 16px; right: 16px; bottom: calc(90px + var(--safe-bottom));
+    background: var(--panel2); border: 1px solid rgba(34,224,255,0.35); color: var(--text);
+    padding: 12px 14px; border-radius: 12px; font-size: 14px; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .25s ease; z-index: 30;
+    box-shadow: 0 0 20px rgba(34,224,255,0.2);
+  }
+  .toast.show { opacity: 1; }
+  a { color: var(--neon-blue); }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <h1>Zone Reaction</h1>
+      <select id="instrumentSelect" class="instrument-select"></select>
+    </div>
+    <div id="dailyPill" class="pill ok">OK to trade</div>
+  </header>
+
+  <main>
+
+    <!-- ============= SIGNAL TAB ============= -->
+    <section class="tab-panel active" id="tab-signal">
+
+      <div class="card" id="aiScanCard">
+        <h2>Scan your chart</h2>
+        <div class="hint">This is the only "reading the market" step you do by hand — upload a clear screenshot from your trading app (gold, forex, or crypto) and the AI reads everything else: zones, bias, current price, trend strength, and whether a confirmation (sweep, CHoCH, FVG, rejection) is already showing, tuned to the trading style you pick below. Needs an API key set in Settings first.</div>
+        <div class="row" style="margin-top:10px">
+          <div class="field">
+            <label>Chart screenshot</label>
+            <input type="file" id="aiFileInput" accept="image/*">
+          </div>
+        </div>
+        <div id="aiPreviewWrap" style="display:none; margin-top:10px">
+          <img id="aiPreview" style="max-width:100%; border-radius:10px; border:1px solid var(--border)">
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; color:var(--text)">
+          <input type="checkbox" id="aiThorough" style="width:18px; height:18px; accent-color: var(--neon-blue)">
+          Thorough scan — cross-check 3 reads, keep only what agrees
+        </label>
+        <div class="hint" style="margin-top:2px">Costs about 3× the usual API tokens for this scan. Off by default. Turns a single (occasionally inconsistent) read into a majority-vote result and flags anything the three reads disagreed on.</div>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn primary" id="aiAnalyzeBtn">Analyze screenshot</button>
+        </div>
+        <div id="aiStatus" class="hint"></div>
+        <div id="aiResultWrap" style="display:none; margin-top:10px">
+          <div id="aiResultSummary" class="hint" style="color:var(--text)"></div>
+          <div id="aiZonePreview"></div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn primary" id="aiApplyBtn">Apply to app</button>
+            <button class="btn ghost" id="aiDiscardBtn">Discard</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Trading style</h2>
+        <div class="segmented" id="styleSeg">
+          <button data-v="scalping">Scalping</button>
+          <button data-v="day" class="active">Day Trading</button>
+          <button data-v="swing">Swing</button>
+        </div>
+        <div id="styleHint" class="hint" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Market read <span style="color:var(--muted); text-transform:none; font-weight:500; letter-spacing:0">— AI-populated</span></h2>
+        <div id="marketReadBox">
+          <div class="empty">Scan a chart above to get a bias, price, and trend read — nothing to fill in by hand here.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Zone currently touching</h2>
+        <div id="touchingZoneBox" class="empty">Scan a chart above — this fills in automatically once there's a price and marked zones.</div>
+      </div>
+
+      <div class="card">
+        <h2>Confirmation checklist <span style="color:var(--muted); text-transform:none; font-weight:500; letter-spacing:0">— AI-populated</span></h2>
+        <div id="modeHint" class="hint" style="margin-bottom:8px"></div>
+        <div class="confirm-grid" id="confirmGrid">
+          <div class="confirm-chip" id="cfSweep" data-mode="strict"><span class="dot"></span>Liquidity sweep</div>
+          <div class="confirm-chip" id="cfChoch" data-mode="either"><span class="dot"></span>Change of character</div>
+          <div class="confirm-chip" id="cfFvg" data-mode="strict"><span class="dot"></span>Fresh FVG</div>
+          <div class="confirm-chip" id="cfRejection" data-mode="flexible"><span class="dot"></span>Rejection candle</div>
+        </div>
+        <details>
+          <summary>Advanced: auto-check from pasted M1 data (no AI key needed)</summary>
+          <div class="hint">Paste recent 1-minute candles (one per line: open,high,low,close — oldest first, most recent last). Copy this from your charting app's data export.</div>
+          <textarea id="ltfPaste" placeholder="2401.2,2401.5,2400.9,2401.1&#10;2401.1,2401.3,2400.6,2400.8&#10;..."></textarea>
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn small" id="autoCheckBtn">Auto-check</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>Result</h2>
+        <div id="resultBox" class="result wait">
+          <div class="verdict">—</div>
+          <div class="why">Scan a chart to get started.</div>
+        </div>
+        <div class="btn-row" style="margin-top:14px">
+          <button class="btn danger" id="logLossBtn">Log loss</button>
+          <button class="btn ghost" id="logWinBtn">Log win</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============= LIVE WATCH TAB ============= -->
+    <section class="tab-panel" id="tab-live">
+
+      <div class="card">
+        <h2>Live market watch <span class="badge" style="margin-left:4px">beta</span></h2>
+        <div class="hint" style="margin-top:-6px">
+          Foreground only: this checks the market every 60 seconds while this app is open on-screen and your phone is unlocked. Lock your phone or switch apps and it pauses — reopening the app resumes it. iOS doesn't let home-screen web apps scan in the background, so there's no true walk-away alerting yet (that would need a small always-on server + push notifications — a separate, bigger build).
+        </div>
+        <div class="hint" style="margin-top:8px">
+          It only ever alerts on a <b>confirmed</b> reaction — same strict/flexible rules as the Signal tab, never a prediction. Crypto (Bitcoin, Ethereum, Solana) pulls live candles from Binance directly, free, no setup. Forex majors need a free Twelve Data API key (Settings below) — gold isn't wired up yet, since no cheap metered gold data source was found (see chat).
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Watching</h2>
+        <div class="hint" style="margin-top:-6px; margin-bottom:8px">Pick as many as you like. Crypto is checked about every 60 seconds (Binance has no meaningful limit). Forex is checked about every 8 minutes — Twelve Data's free tier caps out at 800 requests/day, and checking more often than that across several pairs would blow through it well before your session ends.</div>
+        <div id="liveInstrumentChecklist" class="live-checklist"></div>
+        <div class="row" style="margin-top:12px; align-items:center">
+          <span id="liveStatusDot" style="width:10px; height:10px; border-radius:50%; background:var(--muted); flex-shrink:0"></span>
+          <div id="liveStatusText" class="hint" style="margin-top:0">Not watching.</div>
+        </div>
+        <div class="btn-row" style="margin-top:12px">
+          <button class="btn primary" id="liveToggleBtn">Start watching selected</button>
+          <button class="btn ghost small" id="liveNotifyBtn">Enable alerts</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Activity</h2>
+        <div id="liveLog"><div class="empty">Nothing yet — tap "Start watching" above.</div></div>
+      </div>
+
+    </section>
+
+    <!-- ============= ZONES TAB ============= -->
+    <section class="tab-panel" id="tab-zones">
+
+      <div class="card">
+        <h2>Marked zones</h2>
+        <div class="hint" style="margin-top:-6px; margin-bottom:8px">Populated from the AI scan on the Signal tab. You can remove a zone here if the AI misread the chart.</div>
+        <div id="zoneListInstrumentLabel" class="hint" style="margin-top:-6px; margin-bottom:8px"></div>
+        <div id="zoneList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Advanced: pasted OHLC (no AI key needed)</h2>
+        <div class="hint">A fallback for when you don't have an API key set, or want a second opinion: paste H1 or H4 candles (one per line: open,high,low,close, oldest first) to auto-find order blocks and FVGs, and read the H1 bias, price, and trend strength.</div>
+        <div class="row" style="margin-top:10px">
+          <div class="field">
+            <label>Timeframe label</label>
+            <input type="text" id="ohlcTf" placeholder="H1" value="H1">
+          </div>
+        </div>
+        <textarea id="ohlcPaste" style="margin-top:10px" placeholder="2398.1,2399.4,2397.8,2399.0&#10;2399.0,2401.2,2398.7,2400.9&#10;..."></textarea>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn small" id="detectZonesBtn">Detect zones + bias</button>
+          <button class="btn small ghost" id="clearZonesBtn">Clear all zones</button>
+        </div>
+        <div id="detectResult" class="hint"></div>
+      </div>
+
+    </section>
+
+    <!-- ============= SETTINGS TAB ============= -->
+    <section class="tab-panel" id="tab-settings">
+
+      <div class="card">
+        <h2>Risk settings</h2>
+        <div class="row">
+          <div class="field">
+            <label>Account balance ($)</label>
+            <input type="number" id="balanceInput" inputmode="decimal" step="1">
+          </div>
+          <div class="field">
+            <label>Risk % per trade</label>
+            <input type="number" id="riskInput" inputmode="decimal" step="0.1">
+          </div>
+        </div>
+        <div class="hint">Default 0.5% per trade. Use 1.0% only if an active prop-trial rule overrides it. This risk % and your daily stop apply across every instrument, since they're account-level limits.</div>
+      </div>
+
+      <div class="card">
+        <h2>Instruments</h2>
+        <div class="hint">Built-in presets assume a USD account and standard broker contract sizes. Crypto contract sizes and buffers vary a lot by broker — double-check yours. Pick the active one from the dropdown in the header.</div>
+        <div id="presetInstrumentList" style="margin-top:10px"></div>
+        <div id="customInstrumentList"></div>
+        <details style="margin-top:6px">
+          <summary>Add a custom instrument (e.g. USD/JPY, another crypto)</summary>
+          <div class="row" style="margin-top:8px">
+            <div class="field">
+              <label>Label</label>
+              <input type="text" id="instLabel" placeholder="e.g. USD/JPY">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Contract size ($ per 1.00 price move, per 1.00 lot)</label>
+              <input type="number" id="instContractSize" inputmode="decimal" placeholder="e.g. 690">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>SL buffer, A+ zone</label>
+              <input type="number" id="instBufferSmall" inputmode="decimal" placeholder="e.g. 0.03">
+            </div>
+            <div class="field">
+              <label>SL buffer, single zone</label>
+              <input type="number" id="instBufferLarge" inputmode="decimal" placeholder="e.g. 0.05">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Decimal places to display</label>
+              <input type="number" id="instDecimals" inputmode="numeric" placeholder="3" value="3">
+            </div>
+          </div>
+          <div class="hint">Contract size = your broker's contract specification for this instrument (check their symbol info). Rough formula for a JPY-quoted pair: (lot size in base currency, usually 100,000) ÷ (current exchange rate) — e.g. 100,000 ÷ 145 ≈ 690.</div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn small" id="addInstrumentBtn">Add instrument</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>AI chart analysis (optional)</h2>
+        <div class="row">
+          <div class="field">
+            <label>Anthropic API key</label>
+            <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Model</label>
+            <select id="modelSelect">
+              <option value="claude-sonnet-5">Claude Sonnet 5 (better chart reading)</option>
+              <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 (cheaper & faster)</option>
+            </select>
+          </div>
+        </div>
+        <div class="hint">
+          Create a key at <b>console.anthropic.com</b> — this is separate from your regular Claude app account and bills per use (fractions of a cent to a few cents per screenshot). The key is stored only in this browser, on this device, and is sent directly to Anthropic's API when you tap "Analyze" — never anywhere else. Don't share this app file once a key is saved in it.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Live data (crypto & forex)</h2>
+        <div class="hint">Crypto (BTC/ETH/SOL) needs nothing here — it pulls from Binance's free public API directly. Forex majors need a free Twelve Data key.</div>
+        <div class="row" style="margin-top:10px">
+          <div class="field">
+            <label>Twelve Data API key (forex)</label>
+            <input type="password" id="twelveKeyInput" placeholder="free tier key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="hint">Get a free key at <b>twelvedata.com</b> (no card needed, 800 requests/day). Stored only in this browser.</div>
+        <details style="margin-top:8px">
+          <summary>If forex shows a "blocked" error (advanced)</summary>
+          <div class="hint">Some browsers block calling Twelve Data's API directly for security reasons (CORS). If that happens, deploy the small free proxy script provided alongside this app (a Cloudflare Worker, ~5 minutes, no coding) and paste its URL below — forex live-watch will then route through it instead of calling Twelve Data directly. Leave blank to keep trying direct calls.</div>
+          <div class="row" style="margin-top:8px">
+            <div class="field">
+              <label>Proxy URL (optional)</label>
+              <input type="text" id="proxyUrlInput" placeholder="https://your-worker.workers.dev" autocapitalize="off" autocorrect="off" spellcheck="false">
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>Daily stop</h2>
+        <div class="row">
+          <div class="field">
+            <label>Losses today</label>
+            <input type="number" id="dailyLosses" readonly>
+          </div>
+          <div class="field">
+            <label>P&L today (%)</label>
+            <input type="number" id="dailyPnl" readonly>
+          </div>
+        </div>
+        <div class="hint">Blocks new entries after two losses or -2% for the day. Resets automatically at the start of a new calendar day, or tap below.</div>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn ghost" id="resetDailyBtn">Reset today's counters</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Add to Home Screen</h2>
+        <div class="hint">
+          In Safari: tap the Share icon (square with an arrow) → <b>Add to Home Screen</b>. It'll open full-screen like a normal app from then on, and everything you enter stays saved on this device.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>About</h2>
+        <div class="hint">
+          Implements the Zone Reaction playbook: mark zones, wait for a reaction, confirm with strict (sweep + CHoCH + FVG) or flexible (rejection) rules, size by risk %, enforce a daily stop. Originally built and tuned for gold (XAUUSD) — the forex majors, crypto, and any custom instrument you add use the same zone logic as an extrapolation, which is less validated for those markets than for gold. This is a decision-support calculator, not an execution tool and not financial advice — validate any method thoroughly, per instrument, before risking real money.
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <nav class="tabbar">
+    <button class="tab-btn active" data-tab="signal"><span class="icon">📶</span>Signal</button>
+    <button class="tab-btn" data-tab="live"><span class="icon">📡</span>Live</button>
+    <button class="tab-btn" data-tab="zones"><span class="icon">🗺️</span>Zones</button>
+    <button class="tab-btn" data-tab="settings"><span class="icon">⚙️</span>Settings</button>
+  </nav>
+</div>
+
+<script>
+// =====================================================================
+// Core Zone Reaction logic (identical to the standalone tested module)
+// =====================================================================
+const CONFLUENCE_TOL_PCT = 0.0015;
+const TOUCH_TOL_PCT = 0.0008;
+const MIN_RR = 2.0; // fallback default, styles below override this per-trade
+
+// Trading-style presets: each tunes how strict confirmation must be, the
+// minimum reward:risk the setup needs to clear, how tight the stop buffer
+// is, and what the AI is told to prioritize when reading a chart.
+const TRADING_STYLES = {
+  scalping: {
+    id: "scalping",
+    label: "Scalping",
+    minRR: 1.5,
+    flexibleThreshold: 0.35, // easier to unlock flexible (rejection-only) confirmation — speed matters more
+    bufferMult: 0.6,         // tighter stops, since scalp targets are close
+    aiFocus: "This is a SCALPING request: prioritize the lowest timeframe visible (M1/M5), look for immediate, fast reactions at the nearest zone to price, and favor quick, tight setups over waiting for the full sweep+CHoCH+FVG sequence. Flag a rejection candle or quick change of character as enough if the trend is already clear.",
+  },
+  day: {
+    id: "day",
+    label: "Day Trading",
+    minRR: 2.0,
+    flexibleThreshold: 0.5,
+    bufferMult: 1.0,
+    aiFocus: "This is a DAY TRADING request: weigh M15/H1 structure most heavily, look for a clean reaction at a well-confluenced zone, and don't rush — the full sweep+CHoCH+FVG sequence is preferred unless trend strength and confluence are both clearly high.",
+  },
+  swing: {
+    id: "swing",
+    label: "Swing",
+    minRR: 3.0,
+    flexibleThreshold: 0.65, // harder to unlock flexible mode — demand a clean, high-conviction reaction
+    bufferMult: 1.6,         // wider stops to ride out noise on a multi-day hold
+    aiFocus: "This is a SWING TRADING request: weigh H4/H1 structure most heavily, ignore minor intraday noise, and only flag a reaction as tradeable if it's at a major, well-confluenced zone with a clear multi-day target. Require strong evidence before treating rejection alone as sufficient confirmation.",
+  },
+};
+function getTradingStyle(id) { return TRADING_STYLES[id] || TRADING_STYLES.day; }
+
+function mid(z) { return (z.low + z.high) / 2; }
+
+function clusterZones(zones, tolPct = CONFLUENCE_TOL_PCT) {
+  const byDir = { demand: [], supply: [] };
+  zones.forEach(z => byDir[z.direction].push(z));
+  const clusters = [];
+  for (const direction of ["demand", "supply"]) {
+    const list = [...byDir[direction]].sort((a, b) => mid(a) - mid(b));
+    let current = [];
+    let currentMid = null;
+    for (const z of list) {
+      const tol = mid(z) * tolPct;
+      if (current.length && currentMid !== null && Math.abs(mid(z) - currentMid) <= tol) {
+        current.push(z);
+        currentMid = current.reduce((s, zz) => s + mid(zz), 0) / current.length;
+      } else {
+        if (current.length) clusters.push(makeCluster(current, direction));
+        current = [z];
+        currentMid = mid(z);
+      }
+    }
+    if (current.length) clusters.push(makeCluster(current, direction));
+  }
+  return clusters;
+}
+
+function makeCluster(zlist, direction) {
+  if (zlist.length === 1) {
+    const z = zlist[0];
+    return { low: z.low, high: z.high, direction, zones: zlist };
+  }
+  let lo = Math.max(...zlist.map(z => z.low));
+  let hi = Math.min(...zlist.map(z => z.high));
+  if (lo > hi) {
+    const core = zlist.reduce((a, b) => (b.high - b.low) < (a.high - a.low) ? b : a);
+    lo = core.low; hi = core.high;
+  }
+  return { low: lo, high: hi, direction, zones: zlist };
+}
+
+function clusterMid(c) { return (c.low + c.high) / 2; }
+function clusterConfluence(c) {
+  return new Set(c.zones.map(z => z.kind + "|" + z.label)).size || c.zones.length;
+}
+function clusterTypes(c) {
+  return [...new Set(c.zones.map(z => z.label))].sort().join(", ");
+}
+
+function priceInZone(price, cluster, tolPct = TOUCH_TOL_PCT) {
+  const tol = clusterMid(cluster) * tolPct;
+  return price >= cluster.low - tol && price <= cluster.high + tol;
+}
+
+function chooseConfirmationMode(bias, cluster, strength, flexibleThreshold = 0.5) {
+  const strongTrend = strength >= flexibleThreshold && (
+    (bias === "bullish" && cluster.direction === "demand") ||
+    (bias === "bearish" && cluster.direction === "supply")
+  );
+  const aPlus = clusterConfluence(cluster) >= 2;
+  return (strongTrend && aPlus) ? "flexible" : "strict";
+}
+
+function lotSize(riskDollars, slDistance, contractSize) {
+  if (slDistance <= 0 || !contractSize) return 0;
+  const raw = riskDollars / (slDistance * contractSize);
+  return Math.floor(raw * 100) / 100;
+}
+
+function findNextOppositeCluster(cluster, allClusters, price) {
+  const oppDir = cluster.direction === "demand" ? "supply" : "demand";
+  let candidates = allClusters.filter(c => c.direction === oppDir);
+  if (cluster.direction === "demand") {
+    candidates = candidates.filter(c => c.low > price).sort((a, b) => a.low - b.low);
+  } else {
+    candidates = candidates.filter(c => c.high < price).sort((a, b) => b.high - a.high);
+  }
+  return candidates[0] || null;
+}
+
+function round2(x) { return Math.round(x * 100) / 100; }
+function roundN(x, decimals) { const m = Math.pow(10, decimals); return Math.round(x * m) / m; }
+
+// Computes the entry/stop/target/R:R/lot-size math for a given cluster, independent of
+// whether its confirmation has actually fired. Used both for a live confirmed signal and
+// for "proposed levels" previews on zones that haven't confirmed (or aren't touching) yet.
+function computeClusterPlan(cluster, price, clusters, accountBalance, riskPct, instrument, style) {
+  const decimals = instrument.decimals ?? 2;
+  const entry = cluster.direction === "demand" ? cluster.low : cluster.high;
+  const baseBuffer = clusterConfluence(cluster) >= 2 ? instrument.bufferSmall : instrument.bufferLarge;
+  const buffer = baseBuffer * (style.bufferMult ?? 1);
+  const stop = cluster.direction === "demand" ? cluster.low - buffer : cluster.high + buffer;
+  const slDistance = Math.abs(entry - stop);
+
+  const nextZone = findNextOppositeCluster(cluster, clusters, price);
+  if (!nextZone) {
+    return { ok: false, reason: "No opposite zone marked yet for a target." };
+  }
+  const target = cluster.direction === "demand" ? nextZone.high : nextZone.low;
+  const reward = Math.abs(target - entry);
+  const rr = slDistance > 0 ? reward / slDistance : 0;
+  const minRR = style.minRR ?? MIN_RR;
+  if (rr < minRR) {
+    return { ok: false, reason: `Nearest target is only ${rr.toFixed(1)}R (< ${minRR}R minimum for ${style.label}).` };
+  }
+
+  const riskDollars = accountBalance * (riskPct / 100);
+  const lots = lotSize(riskDollars, slDistance, instrument.contractSize);
+
+  return {
+    ok: true,
+    direction: cluster.direction === "demand" ? "BUY" : "SELL",
+    entry: roundN(entry, decimals), stop: roundN(stop, decimals), target: roundN(target, decimals), rr: round2(rr),
+    lotSize: lots, riskDollars: round2(riskDollars), decimals,
+  };
+}
+
+// Nearest zones (excluding one, e.g. the zone already being shown as the main result)
+// with a proposed order preview attached where the math supports one. This is what a
+// limit order at that zone would look like IF it later confirms — not a live signal.
+function buildWatchList(price, clusters, accountBalance, riskPct, instrument, style, excludeCluster, limit = 3) {
+  const decimals = instrument.decimals ?? 2;
+  return clusters
+    .filter(c => c !== excludeCluster)
+    .map(c => {
+      const distance = price < c.low ? c.low - price : (price > c.high ? price - c.high : 0);
+      const plan = computeClusterPlan(c, price, clusters, accountBalance, riskPct, instrument, style);
+      return {
+        direction: c.direction, low: roundN(c.low, decimals), high: roundN(c.high, decimals),
+        confluence: clusterConfluence(c), zoneTypes: clusterTypes(c),
+        distance: roundN(distance, decimals), touching: distance === 0,
+        plan: plan.ok ? plan : null, planReason: plan.ok ? null : plan.reason,
+      };
+    })
+    .sort((a, b) => a.distance - b.distance)
+    .slice(0, limit);
+}
+
+function generateSignal(price, clusters, bias, strength, confirmations, accountBalance, riskPct, instrument, style) {
+  style = style || TRADING_STYLES.day;
+  const touching = clusters.filter(c => priceInZone(price, c));
+
+  if (!touching.length) {
+    return {
+      enter: false,
+      notes: "Price isn't at a marked zone right now.",
+      watchList: buildWatchList(price, clusters, accountBalance, riskPct, instrument, style, null),
+    };
+  }
+  const cluster = touching.sort((a, b) => clusterConfluence(b) - clusterConfluence(a))[0];
+  const mode = chooseConfirmationMode(bias, cluster, strength, style.flexibleThreshold);
+
+  const confirmed = mode === "strict"
+    ? (confirmations.sweep && confirmations.choch && confirmations.fvg)
+    : (confirmations.rejection || confirmations.choch);
+
+  const watchList = buildWatchList(price, clusters, accountBalance, riskPct, instrument, style, cluster);
+
+  if (!confirmed) {
+    const pendingPlanRaw = computeClusterPlan(cluster, price, clusters, accountBalance, riskPct, instrument, style);
+    return {
+      enter: false, mode, confluence: clusterConfluence(cluster), zoneTypes: clusterTypes(cluster),
+      notes: `At a ${cluster.direction} zone (${clusterTypes(cluster)}) but ${mode} confirmation not met yet.`,
+      pendingPlan: pendingPlanRaw.ok ? { ...pendingPlanRaw, direction: cluster.direction === "demand" ? "BUY" : "SELL" } : null,
+      pendingPlanReason: pendingPlanRaw.ok ? null : pendingPlanRaw.reason,
+      watchList,
+    };
+  }
+
+  const plan = computeClusterPlan(cluster, price, clusters, accountBalance, riskPct, instrument, style);
+  if (!plan.ok) {
+    return {
+      enter: false, mode, confluence: clusterConfluence(cluster), zoneTypes: clusterTypes(cluster),
+      notes: `Confirmed reaction, but ${plan.reason.charAt(0).toLowerCase()}${plan.reason.slice(1)}`,
+      watchList,
+    };
+  }
+
+  return {
+    enter: true, mode, confluence: clusterConfluence(cluster), zoneTypes: clusterTypes(cluster),
+    direction: plan.direction, entry: plan.entry, stop: plan.stop, target: plan.target, rr: plan.rr,
+    lotSize: plan.lotSize, riskDollars: plan.riskDollars, decimals: plan.decimals,
+    watchList,
+  };
+}
+
+// ---- OHLC parsing + auto-detection ----
+function parseOHLC(text) {
+  const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+  const bars = [];
+  for (const line of lines) {
+    const nums = line.split(/[,\s]+/).map(Number).filter(n => !Number.isNaN(n));
+    if (nums.length >= 4) {
+      const [o, h, l, c] = nums.slice(-4);
+      bars.push({ o, h, l, c });
+    }
+  }
+  return bars;
+}
+
+function atrSeries(bars, period = 14) {
+  const tr = bars.map((b, i) => {
+    if (i === 0) return b.h - b.l;
+    const pc = bars[i - 1].c;
+    return Math.max(b.h - b.l, Math.abs(b.h - pc), Math.abs(b.l - pc));
+  });
+  const out = [];
+  for (let i = 0; i < tr.length; i++) {
+    const start = Math.max(0, i - period + 1);
+    const slice = tr.slice(start, i + 1);
+    out.push(slice.reduce((a, b) => a + b, 0) / slice.length);
+  }
+  return out;
+}
+
+function detectOB(bars, timeframeLabel, impulseMult = 1.8, lookahead = 3, guard = 3, displacement = 2) {
+  if (bars.length < lookahead + 5) return [];
+  const atr = atrSeries(bars, 14);
+  const zones = [];
+  for (let i = 0; i < bars.length - lookahead - 1; i++) {
+    const segStart = bars[i + 1].o;
+    const segEnd = bars[i + lookahead].c;
+    const move = segEnd - segStart;
+    const thresh = atr[i] * impulseMult;
+    if (thresh <= 0 || Math.abs(move) < thresh) continue;
+    const candle = bars[i];
+    const bullish = move > 0;
+    const isOpposite = bullish ? candle.c < candle.o : candle.c > candle.o;
+    if (!isOpposite) continue;
+    const low = Math.min(candle.o, candle.c, candle.l);
+    const high = Math.max(candle.o, candle.c, candle.h);
+    const direction = bullish ? "demand" : "supply";
+    const start = i + 1 + displacement, end = bars.length - guard;
+    let mitigated = false;
+    if (end > start) {
+      for (let j = start; j < end; j++) {
+        if (bars[j].l <= high && bars[j].h >= low) { mitigated = true; break; }
+      }
+    }
+    if (!mitigated) zones.push({ kind: "OB", direction, low, high, label: `${timeframeLabel} OB` });
+  }
+  return zones;
+}
+
+function detectFVG(bars, timeframeLabel, guard = 3, displacement = 2) {
+  const zones = [];
+  for (let i = 1; i < bars.length - 1; i++) {
+    const c1 = bars[i - 1], c3 = bars[i + 1];
+    if (c3.l > c1.h) {
+      zones.push({ kind: "FVG", direction: "demand", low: c1.h, high: c3.l, label: `${timeframeLabel} FVG`, idx: i });
+    } else if (c3.h < c1.l) {
+      zones.push({ kind: "FVG", direction: "supply", low: c3.h, high: c1.l, label: `${timeframeLabel} FVG`, idx: i });
+    }
+  }
+  return zones.filter(z => {
+    const start = z.idx + 1 + displacement, end = bars.length - guard;
+    if (end <= start) return true;
+    for (let j = start; j < end; j++) {
+      if (bars[j].l <= z.high && bars[j].h >= z.low) return false;
+    }
+    return true;
+  }).map(({ idx, ...rest }) => rest);
+}
+
+function swingPoints(bars, window = 2) {
+  const highs = [], lows = [];
+  for (let i = window; i < bars.length - window; i++) {
+    const segH = bars.slice(i - window, i + window + 1).map(b => b.h);
+    const segL = bars.slice(i - window, i + window + 1).map(b => b.l);
+    const maxH = Math.max(...segH), minL = Math.min(...segL);
+    if (bars[i].h === maxH && segH.indexOf(maxH) === window) highs.push(i);
+    if (bars[i].l === minL && segL.indexOf(minL) === window) lows.push(i);
+  }
+  return { highs, lows };
+}
+
+function determineBias(bars) {
+  const { highs, lows } = swingPoints(bars, 2);
+  if (highs.length < 2 || lows.length < 2) return "ranging";
+  const h = highs.slice(-2).map(i => bars[i].h);
+  const l = lows.slice(-2).map(i => bars[i].l);
+  if (h[1] > h[0] && l[1] > l[0]) return "bullish";
+  if (h[1] < h[0] && l[1] < l[0]) return "bearish";
+  return "ranging";
+}
+
+// Rough, non-AI trend-strength estimate for the pasted-OHLC fallback: net directional
+// displacement relative to typical bar-to-bar noise (ATR). Not as reliable as the AI's
+// visual read — it's a fallback for when there's no API key set.
+function estimateTrendStrength(bars) {
+  if (bars.length < 5) return 30;
+  const atr = atrSeries(bars, 14);
+  const avgAtr = atr[atr.length - 1] || 0;
+  if (avgAtr <= 0) return 30;
+  const netMove = Math.abs(bars[bars.length - 1].c - bars[0].c);
+  const expectedRange = avgAtr * Math.sqrt(bars.length);
+  const ratio = expectedRange > 0 ? netMove / expectedRange : 0;
+  return Math.max(0, Math.min(100, Math.round(ratio * 60)));
+}
+
+function detectSweep(bars, cluster, lookback = 6) {
+  const recent = bars.slice(-lookback);
+  if (!recent.length) return false;
+  if (cluster.direction === "demand") {
+    const pierced = recent.some(b => b.l < cluster.low);
+    const reclaimed = recent[recent.length - 1].c > cluster.low;
+    return pierced && reclaimed;
+  } else {
+    const pierced = recent.some(b => b.h > cluster.high);
+    const reclaimed = recent[recent.length - 1].c < cluster.high;
+    return pierced && reclaimed;
+  }
+}
+
+function detectCHoCH(bars, direction, window = 2, lookback = 30) {
+  const seg = bars.slice(-lookback);
+  if (seg.length < window * 2 + 5) return false;
+  const { highs, lows } = swingPoints(seg, window);
+  if (direction === "demand") {
+    if (!highs.length) return false;
+    const lastHigh = seg[highs[highs.length - 1]].h;
+    return seg[seg.length - 1].c > lastHigh;
+  } else {
+    if (!lows.length) return false;
+    const lastLow = seg[lows[lows.length - 1]].l;
+    return seg[seg.length - 1].c < lastLow;
+  }
+}
+
+function detectLTFFvgForming(bars) {
+  return detectFVG(bars.slice(-10), "ltf").length > 0;
+}
+
+function detectRejection(bars, cluster) {
+  if (!bars.length) return false;
+  const c = bars[bars.length - 1];
+  const range = c.h - c.l;
+  if (range <= 0) return false;
+  if (cluster.direction === "demand") {
+    const lowerWick = Math.min(c.o, c.c) - c.l;
+    const touched = c.l <= cluster.high;
+    return touched && (lowerWick / range) >= 0.55;
+  } else {
+    const upperWick = c.h - Math.max(c.o, c.c);
+    const touched = c.h >= cluster.low;
+    return touched && (upperWick / range) >= 0.55;
+  }
+}
+
+// =====================================================================
+// Instruments — asset-specific contract size / SL buffer / display decimals
+// =====================================================================
+// contractSize = $ value of a 1.00 price-unit move for a 1.00 lot position.
+// XAUUSD: 1 lot = 100 oz -> $100 per $1.00 move.
+// USD-quoted forex majors: 1 standard lot = 100,000 units -> $100,000 per 1.00 move (i.e. $10/pip).
+// Crypto here treats "1.00 lot" as "1.00 coin" (a common convention, but this varies by broker — verify yours).
+// liveSource: how the Live Watch tab pulls candles for this instrument, if at all.
+//   type "binance"    -> free public Binance REST klines, no key, calls fine from a browser.
+//   type "twelvedata" -> Twelve Data time_series; needs an API key and, if direct browser
+//                        calls get CORS-blocked, a small proxy URL (see Settings > Live data).
+// No liveSource yet = not wired up for live watching (gold's case for now: no free/cheap
+// metered intraday data source found — see the Live tab's note).
+const INSTRUMENT_PRESETS = [
+  { id: "XAUUSD", label: "Gold (XAUUSD)", contractSize: 100, unit: "lots", decimals: 2, bufferSmall: 1.5, bufferLarge: 2.0, placeholder: "2401.50" },
+  { id: "EURUSD", label: "EUR/USD", contractSize: 100000, unit: "lots", decimals: 5, bufferSmall: 0.0003, bufferLarge: 0.0005, placeholder: "1.08500", liveSource: { type: "twelvedata", symbol: "EUR/USD" } },
+  { id: "GBPUSD", label: "GBP/USD", contractSize: 100000, unit: "lots", decimals: 5, bufferSmall: 0.0003, bufferLarge: 0.0005, placeholder: "1.27000", liveSource: { type: "twelvedata", symbol: "GBP/USD" } },
+  { id: "AUDUSD", label: "AUD/USD", contractSize: 100000, unit: "lots", decimals: 5, bufferSmall: 0.0003, bufferLarge: 0.0005, placeholder: "0.65500", liveSource: { type: "twelvedata", symbol: "AUD/USD" } },
+  { id: "NZDUSD", label: "NZD/USD", contractSize: 100000, unit: "lots", decimals: 5, bufferSmall: 0.0003, bufferLarge: 0.0005, placeholder: "0.60500", liveSource: { type: "twelvedata", symbol: "NZD/USD" } },
+  { id: "BTCUSD", label: "Bitcoin (BTC/USD)", contractSize: 1, unit: "lots (≈coins)", decimals: 2, bufferSmall: 50, bufferLarge: 80, placeholder: "62000.00", liveSource: { type: "binance", symbol: "BTCUSDT" } },
+  { id: "ETHUSD", label: "Ethereum (ETH/USD)", contractSize: 1, unit: "lots (≈coins)", decimals: 2, bufferSmall: 8, bufferLarge: 12, placeholder: "3400.00", liveSource: { type: "binance", symbol: "ETHUSDT" } },
+  { id: "SOLUSD", label: "Solana (SOL/USD)", contractSize: 1, unit: "lots (≈coins)", decimals: 3, bufferSmall: 0.6, bufferLarge: 1.0, placeholder: "140.000", liveSource: { type: "binance", symbol: "SOLUSDT" } },
+];
+
+function getAllInstruments() { return INSTRUMENT_PRESETS.concat(state.customInstruments || []); }
+function getInstrumentById(id) { return getAllInstruments().find(i => i.id === id) || INSTRUMENT_PRESETS[0]; }
+
+// =====================================================================
+// App state + persistence
+// =====================================================================
+const STORE_KEY = "zoneReactionState_v1";
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function defaultInstrumentState() {
+  return { bias: "ranging", strength: 30, price: null, tradingStyle: "day", confirmations: { sweep: false, choch: false, fvg: false, rejection: false } };
+}
+
+function getInstrumentState(id) {
+  if (!state.perInstrument[id]) state.perInstrument[id] = defaultInstrumentState();
+  return state.perInstrument[id];
+}
+
+function defaultLiveState() {
+  return {
+    on: false,
+    watching: ["BTCUSD"], // array of instrument IDs currently selected to watch (can be several at once)
+    startedAt: null,
+    lastCheck: {}, // instId -> timestamp of its last successful check
+    nextCheckAt: {}, // instId -> timestamp it's next due (crypto ~60s, forex ~8min — see LIVE_INTERVAL_MS)
+    twelveDataKey: "",
+    proxyUrl: "",
+    log: [], // { ts, instId, type: "check"|"signal"|"error", price, bias, note, plan }
+    firedKeys: {}, // instId -> { key, date } — last signal already notified, so we don't re-alert every poll
+  };
+}
+
+// Upgrades an older saved live-state shape (single instrumentId + one lastCheck number)
+// to the current multi-instrument shape, and sanitizes anything malformed.
+function migrateLiveState(rawLive) {
+  const base = defaultLiveState();
+  if (!rawLive || typeof rawLive !== "object") return base;
+  const merged = Object.assign({}, base, rawLive);
+  if (typeof rawLive.instrumentId === "string" && !Array.isArray(rawLive.watching)) {
+    merged.watching = [rawLive.instrumentId];
+  }
+  if (!Array.isArray(merged.watching) || !merged.watching.length) merged.watching = base.watching;
+  if (typeof rawLive.lastCheck === "number") {
+    merged.lastCheck = {};
+    merged.watching.forEach(id => { merged.lastCheck[id] = rawLive.lastCheck; });
+  } else if (typeof merged.lastCheck !== "object" || Array.isArray(merged.lastCheck) || merged.lastCheck === null) {
+    merged.lastCheck = {};
+  }
+  if (typeof merged.nextCheckAt !== "object" || Array.isArray(merged.nextCheckAt) || merged.nextCheckAt === null) merged.nextCheckAt = {};
+  if (typeof merged.firedKeys !== "object" || merged.firedKeys === null) merged.firedKeys = {};
+  if (!Array.isArray(merged.log)) merged.log = [];
+  delete merged.instrumentId;
+  return merged;
+}
+
+function defaultState() {
+  return {
+    settings: { balance: 10000, riskPct: 0.5 },
+    ai: { apiKey: "", model: "claude-sonnet-5" },
+    instrument: "XAUUSD",
+    customInstruments: [],
+    zones: [], // { instrument, kind, direction, low, high, label }
+    perInstrument: {}, // instrumentId -> { bias, strength, price, confirmations }
+    daily: { date: todayStr(), losses: 0, pnlPct: 0 },
+    live: defaultLiveState(),
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const s = Object.assign(defaultState(), parsed);
+    s.settings = Object.assign(defaultState().settings, parsed.settings);
+    s.ai = Object.assign(defaultState().ai, parsed.ai);
+    s.customInstruments = Array.isArray(parsed.customInstruments) ? parsed.customInstruments : [];
+    s.instrument = parsed.instrument || "XAUUSD";
+    s.perInstrument = parsed.perInstrument && typeof parsed.perInstrument === "object" ? parsed.perInstrument : {};
+
+    // migrate pre-multi-instrument saves (gold-only): old top-level bias/strength/price/confirmations
+    // become XAUUSD's per-instrument state, and zones without a tagged instrument default to XAUUSD.
+    if (!s.perInstrument.XAUUSD && (parsed.bias || parsed.strength || parsed.confirmations || parsed.price)) {
+      s.perInstrument.XAUUSD = {
+        bias: parsed.bias || "ranging",
+        strength: typeof parsed.strength === "number" ? parsed.strength : 30,
+        price: parsed.price || null,
+        tradingStyle: "day",
+        confirmations: Object.assign(defaultInstrumentState().confirmations, parsed.confirmations || {}),
+      };
+    }
+    // backfill tradingStyle (and any other new fields) for saves made before the trading-style feature existed
+    Object.keys(s.perInstrument).forEach(id => {
+      s.perInstrument[id] = Object.assign(defaultInstrumentState(), s.perInstrument[id]);
+    });
+    s.zones = Array.isArray(parsed.zones) ? parsed.zones.map(z => ({ instrument: z.instrument || "XAUUSD", ...z })) : [];
+
+    if (!s.daily || s.daily.date !== todayStr()) {
+      s.daily = { date: todayStr(), losses: 0, pnlPct: 0 };
+    }
+    s.live = migrateLiveState(parsed.live);
+    return s;
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+
+let state = loadState();
+
+// =====================================================================
+// UI wiring
+// =====================================================================
+const $ = (id) => document.getElementById(id);
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function dailyStopHit() {
+  return state.daily.losses >= 2 || state.daily.pnlPct <= -2.0;
+}
+
+function renderDailyPill() {
+  const pill = $("dailyPill");
+  if (dailyStopHit()) {
+    pill.textContent = "Daily stop hit";
+    pill.className = "pill locked";
+  } else {
+    pill.textContent = "OK to trade";
+    pill.className = "pill ok";
+  }
+  $("dailyLosses").value = state.daily.losses;
+  $("dailyPnl").value = state.daily.pnlPct;
+}
+
+function renderSettings() {
+  $("balanceInput").value = state.settings.balance;
+  $("riskInput").value = state.settings.riskPct;
+  $("apiKeyInput").value = state.ai.apiKey;
+  $("modelSelect").value = state.ai.model;
+  $("twelveKeyInput").value = state.live.twelveDataKey;
+  $("proxyUrlInput").value = state.live.proxyUrl;
+}
+
+function renderInstrumentSelect() {
+  const sel = $("instrumentSelect");
+  const all = getAllInstruments();
+  sel.innerHTML = all.map(i => `<option value="${i.id}">${escapeHtml(i.label)}</option>`).join("");
+  sel.value = state.instrument;
+}
+
+function renderInstrumentsSettings() {
+  $("presetInstrumentList").innerHTML = INSTRUMENT_PRESETS.map(i => `
+    <div class="zone-chip" style="background:var(--panel2)">
+      <div class="info">
+        <div class="range">${escapeHtml(i.label)}</div>
+        <div class="label">contract size ${i.contractSize} · ${i.unit}</div>
+      </div>
+    </div>
+  `).join("");
+  $("customInstrumentList").innerHTML = state.customInstruments.map((i, idx) => `
+    <div class="zone-chip" style="background:var(--panel2)">
+      <div class="info">
+        <div class="range">${escapeHtml(i.label)}</div>
+        <div class="label">contract size ${i.contractSize} · custom</div>
+      </div>
+      <button class="del" data-idx="${idx}">&times;</button>
+    </div>
+  `).join("");
+  $("customInstrumentList").querySelectorAll(".del").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      const removed = state.customInstruments[idx];
+      state.customInstruments.splice(idx, 1);
+      saveState();
+      renderInstrumentsSettings();
+      renderInstrumentSelect();
+      if (state.instrument === removed.id) switchInstrument("XAUUSD");
+      showToast("Instrument removed");
+    });
+  });
+}
+
+function renderZoneList() {
+  const el = $("zoneList");
+  const instrument = getInstrumentById(state.instrument);
+  const labelEl = $("zoneListInstrumentLabel");
+  if (labelEl) labelEl.textContent = instrument.label;
+  const indices = [];
+  state.zones.forEach((z, i) => { if (z.instrument === state.instrument) indices.push(i); });
+  if (!indices.length) {
+    el.innerHTML = `<div class="empty">No zones marked yet for ${escapeHtml(instrument.label)}. Scan a screenshot with AI below, or paste OHLC data to auto-detect.</div>`;
+    return;
+  }
+  el.innerHTML = indices.map(i => {
+    const z = state.zones[i];
+    return `
+    <div class="zone-chip ${z.direction}">
+      <span class="dir-badge">${z.direction === "demand" ? "Buy" : "Sell"}</span>
+      <div class="info">
+        <div class="range">${z.low.toFixed(instrument.decimals)} – ${z.high.toFixed(instrument.decimals)}</div>
+        <div class="label">${escapeHtml(z.label)} · ${z.kind}</div>
+      </div>
+      <button class="del" data-idx="${i}">&times;</button>
+    </div>`;
+  }).join("");
+  el.querySelectorAll(".del").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.zones.splice(Number(btn.dataset.idx), 1);
+      saveState(); renderZoneList(); renderSignal();
+    });
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function getClusters() {
+  return clusterZones(state.zones.filter(z => z.instrument === state.instrument));
+}
+
+function renderMarketRead(s) {
+  const box = $("marketReadBox");
+  if (!box) return;
+  const instrument = getInstrumentById(state.instrument);
+  const price = s.price;
+  if (price === null || typeof price === "undefined" || Number.isNaN(Number(price))) {
+    box.innerHTML = '<div class="empty">Scan a chart above to get a bias, price, and trend read — nothing to fill in by hand here.</div>';
+    return;
+  }
+  const decimals = instrument.decimals ?? 2;
+  const biasLabel = s.bias === "bullish" ? "Bullish" : s.bias === "bearish" ? "Bearish" : "Ranging";
+  const strength = Number(s.strength) || 0;
+  box.innerHTML = `
+    <div class="market-read">
+      <div class="mr-stat bias-${s.bias}">
+        <div class="k">Bias</div>
+        <div class="v">${biasLabel}</div>
+      </div>
+      <div class="mr-stat">
+        <div class="k">Price</div>
+        <div class="v">${Number(price).toFixed(decimals)}</div>
+      </div>
+    </div>
+    <div class="strength-wrap">
+      <div class="hint" style="margin-top:0">Trend strength: <b style="color:var(--text)">${strength}%</b></div>
+      <div class="strength-bar"><div class="fill" style="width:${strength}%"></div></div>
+    </div>
+  `;
+}
+
+function renderConfirmChips(confirmations) {
+  const map = { sweep: "cfSweep", choch: "cfChoch", fvg: "cfFvg", rejection: "cfRejection" };
+  Object.keys(map).forEach(k => {
+    const el = $(map[k]);
+    if (el) el.classList.toggle("met", !!(confirmations && confirmations[k]));
+  });
+}
+
+function renderTouchingZone() {
+  const box = $("touchingZoneBox");
+  const instrument = getInstrumentById(state.instrument);
+  const price = Number(getInstrumentState(state.instrument).price);
+  if (!price || Number.isNaN(price)) {
+    box.className = "empty";
+    box.innerHTML = "Scan a chart above — this fills in automatically once there's a price and marked zones.";
+    return null;
+  }
+  const clusters = getClusters();
+  const touching = clusters.filter(c => priceInZone(price, c)).sort((a, b) => clusterConfluence(b) - clusterConfluence(a));
+  if (!touching.length) {
+    box.className = "empty";
+    box.innerHTML = "Price is not at any marked zone right now. <b>No zone, no trade.</b>";
+    return null;
+  }
+  const c = touching[0];
+  box.className = "";
+  box.innerHTML = `
+    <div class="zone-chip ${c.direction}" style="margin-bottom:0">
+      <span class="dir-badge">${c.direction === "demand" ? "Demand" : "Supply"}</span>
+      <div class="info">
+        <div class="range">${c.low.toFixed(instrument.decimals)} – ${c.high.toFixed(instrument.decimals)}</div>
+        <div class="label">${escapeHtml(clusterTypes(c))}</div>
+      </div>
+    </div>
+    <div class="badge-row">
+      <span class="badge">Confluence ×${clusterConfluence(c)}</span>
+      <span class="badge">${clusterConfluence(c) >= 2 ? "A+ setup" : "Single zone"}</span>
+    </div>
+  `;
+  return c;
+}
+
+function currentBias() {
+  return getInstrumentState(state.instrument).bias;
+}
+
+function currentTradingStyle() {
+  const btn = document.querySelector("#styleSeg button.active");
+  return getTradingStyle(btn ? btn.dataset.v : "day");
+}
+
+function renderStyleHint(styleId) {
+  const style = getTradingStyle(styleId);
+  const hint = $("styleHint");
+  if (!hint) return;
+  const descriptions = {
+    scalping: "Fast, tight setups. Lower bar for confirmation, smaller stop buffer, min 1:1.5 R:R.",
+    day: "Balanced default. Standard confirmation rules, min 1:2 R:R.",
+    swing: "Only the cleanest, highest-confluence reactions. Wider stops, min 1:3 R:R.",
+  };
+  hint.textContent = descriptions[style.id] || "";
+}
+
+function renderModeHint(cluster) {
+  const hint = $("modeHint");
+  if (!cluster) {
+    hint.textContent = "Scan a chart above to see which confirmation standard applies.";
+    document.querySelectorAll("#confirmGrid .confirm-chip").forEach(el => el.style.opacity = 0.35);
+    return null;
+  }
+  const strength = Number(getInstrumentState(state.instrument).strength) / 100;
+  const style = currentTradingStyle();
+  const mode = chooseConfirmationMode(currentBias(), cluster, strength, style.flexibleThreshold);
+  hint.innerHTML = mode === "strict"
+    ? "<b>Strict mode</b> — choppy market, news risk, or a single weak zone. Needs sweep + CHoCH + FVG, all three."
+    : "<b>Flexible mode</b> — strong trend with an A+ confluence zone. A rejection candle or a quick CHoCH is enough.";
+  document.querySelectorAll("#confirmGrid .confirm-chip").forEach(el => {
+    const dm = el.dataset.mode;
+    el.style.opacity = (dm === "either" || dm === mode) ? 1 : 0.35;
+  });
+  return mode;
+}
+
+function renderWatchList(watchList, instrument) {
+  if (!watchList || !watchList.length) return "";
+  const decimals = instrument.decimals ?? 2;
+  const items = watchList.map(w => {
+    const dirLabel = w.direction === "supply" ? "Sell zone" : "Buy zone";
+    const dirClass = w.direction === "supply" ? "supply" : "demand";
+    const distText = w.touching ? "touching now" : `${w.distance.toFixed(decimals)} away`;
+    const planHtml = w.plan
+      ? `<div class="watch-plan">
+          <span>${w.plan.direction === "SELL" ? "Sell" : "Buy"} limit ${w.plan.entry.toFixed(w.plan.decimals)}</span>
+          <span>Stop ${w.plan.stop.toFixed(w.plan.decimals)}</span>
+          <span>Target ${w.plan.target.toFixed(w.plan.decimals)}</span>
+          <span>1:${w.plan.rr}</span>
+          <span>${w.plan.lotSize.toFixed(2)} lots</span>
+        </div>`
+      : `<div class="hint" style="margin:6px 0 0">${escapeHtml(w.planReason || "Not enough zones marked to propose a target yet.")}</div>`;
+    return `
+      <div class="watch-item ${dirClass}">
+        <div class="watch-head">
+          <span class="dir-badge">${dirLabel}</span>
+          <span class="watch-range">${w.low.toFixed(decimals)} – ${w.high.toFixed(decimals)}</span>
+          <span class="watch-dist">${distText}</span>
+        </div>
+        ${planHtml}
+      </div>
+    `;
+  }).join("");
+  return `
+    <div class="watch-list">
+      <div class="hint" style="margin:14px 0 8px">Levels to watch — proposed, not confirmed. Zone Reaction's own rule is to wait for a live reaction before entering, since not every zone holds; placing an order here skips that step.</div>
+      ${items}
+    </div>
+  `;
+}
+
+function renderSignal() {
+  const cluster = renderTouchingZone();
+  renderModeHint(cluster);
+
+  const box = $("resultBox");
+  const instrument = getInstrumentById(state.instrument);
+  const instState = getInstrumentState(state.instrument);
+  const price = Number(instState.price);
+
+  if (dailyStopHit()) {
+    box.className = "result wait";
+    box.innerHTML = `<div class="verdict">Done for today</div><div class="lot">Lot size: 0.00</div><div class="why">Daily stop hit — two losses or -2%. No new setups until this resets.</div>`;
+    return;
+  }
+
+  const zonesForInstrument = state.zones.filter(z => z.instrument === state.instrument);
+  if (!price || Number.isNaN(price) || !zonesForInstrument.length) {
+    box.className = "result wait";
+    box.innerHTML = `<div class="verdict">—</div><div class="why">Scan a chart to get started.</div>`;
+    return;
+  }
+
+  const clusters = getClusters();
+  const strength = Number(instState.strength) / 100;
+  const confirmations = instState.confirmations;
+  const sig = generateSignal(price, clusters, currentBias(), strength, confirmations, state.settings.balance, state.settings.riskPct, instrument, currentTradingStyle());
+
+  if (sig.enter) {
+    box.className = "result enter" + (sig.direction === "SELL" ? " sell-glow" : "");
+    box.innerHTML = `
+      <div class="verdict ${sig.direction === "SELL" ? "sell" : ""}">Enter (${sig.direction})</div>
+      <div class="lot">${instrument.unit === "lots" ? "Lot size" : instrument.unit}: ${sig.lotSize.toFixed(2)}</div>
+      <div class="why">${escapeHtml(sig.zoneTypes)} · ${sig.mode} confirmation · risking $${sig.riskDollars.toFixed(2)}</div>
+      <div class="plan">
+        <div class="item"><div class="k">Entry</div><div class="v">${sig.entry.toFixed(sig.decimals)}</div></div>
+        <div class="item"><div class="k">Stop</div><div class="v">${sig.stop.toFixed(sig.decimals)}</div></div>
+        <div class="item"><div class="k">Target</div><div class="v">${sig.target.toFixed(sig.decimals)}</div></div>
+        <div class="item"><div class="k">R:R</div><div class="v">1:${sig.rr}</div></div>
+      </div>
+      ${renderWatchList(sig.watchList, instrument)}
+    `;
+  } else if (sig.pendingPlan) {
+    box.className = "result pending";
+    box.innerHTML = `
+      <div class="verdict pending-verdict">Watching (${sig.pendingPlan.direction})</div>
+      <div class="why">${escapeHtml(sig.notes)} Here's what it would look like if it does confirm:</div>
+      <div class="plan">
+        <div class="item"><div class="k">Entry</div><div class="v">${sig.pendingPlan.entry.toFixed(sig.pendingPlan.decimals)}</div></div>
+        <div class="item"><div class="k">Stop</div><div class="v">${sig.pendingPlan.stop.toFixed(sig.pendingPlan.decimals)}</div></div>
+        <div class="item"><div class="k">Target</div><div class="v">${sig.pendingPlan.target.toFixed(sig.pendingPlan.decimals)}</div></div>
+        <div class="item"><div class="k">R:R</div><div class="v">1:${sig.pendingPlan.rr}</div></div>
+      </div>
+      <div class="lot" style="margin-top:8px">If confirmed — ${instrument.unit === "lots" ? "lot size" : instrument.unit} ${sig.pendingPlan.lotSize.toFixed(2)}</div>
+      ${renderWatchList(sig.watchList, instrument)}
+    `;
+  } else if (sig.pendingPlanReason) {
+    box.className = "result wait";
+    box.innerHTML = `
+      <div class="verdict">Watching</div>
+      <div class="why">${escapeHtml(sig.notes)} ${escapeHtml(sig.pendingPlanReason)}</div>
+      ${renderWatchList(sig.watchList, instrument)}
+    `;
+  } else {
+    box.className = "result wait";
+    box.innerHTML = `
+      <div class="verdict">Watching</div>
+      <div class="why">${escapeHtml(sig.notes)}</div>
+      ${renderWatchList(sig.watchList, instrument)}
+    `;
+  }
+}
+
+// ---- tabs ----
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    $("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+// ---- trading style segmented control ----
+$("styleSeg").querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $("styleSeg").querySelectorAll("button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    getInstrumentState(state.instrument).tradingStyle = btn.dataset.v;
+    renderStyleHint(btn.dataset.v);
+    saveState(); renderSignal();
+  });
+});
+
+
+$("autoCheckBtn").addEventListener("click", () => {
+  const bars = parseOHLC($("ltfPaste").value);
+  if (bars.length < 8) { showToast("Paste at least 8 candles"); return; }
+  const instState = getInstrumentState(state.instrument);
+  const price = Number(instState.price);
+  const clusters = getClusters();
+  const touching = clusters.filter(c => priceInZone(price, c)).sort((a, b) => clusterConfluence(b) - clusterConfluence(a));
+  if (!touching.length) { showToast("No zone touching current price — scan a chart first"); return; }
+  const cluster = touching[0];
+  instState.confirmations = {
+    sweep: detectSweep(bars, cluster),
+    choch: detectCHoCH(bars, cluster.direction),
+    fvg: detectLTFFvgForming(bars),
+    rejection: detectRejection(bars, cluster),
+  };
+  renderConfirmChips(instState.confirmations);
+  saveState(); renderSignal();
+  showToast("Checklist auto-filled from pasted data");
+});
+
+// ---- instrument switching ----
+function reflectInstrumentUI(id) {
+  const s = getInstrumentState(id);
+  document.querySelectorAll("#styleSeg button").forEach(b => b.classList.toggle("active", b.dataset.v === s.tradingStyle));
+  renderStyleHint(s.tradingStyle);
+  renderMarketRead(s);
+  renderConfirmChips(s.confirmations);
+}
+
+function switchInstrument(id) {
+  state.instrument = id;
+  $("instrumentSelect").value = id;
+  reflectInstrumentUI(id);
+  saveState();
+  renderZoneList();
+  renderSignal();
+}
+
+$("instrumentSelect").addEventListener("change", () => switchInstrument($("instrumentSelect").value));
+
+// ---- daily log ----
+$("logLossBtn").addEventListener("click", () => {
+  const pnl = prompt("P&L % for this loss (e.g. -0.5):", "-0.5");
+  if (pnl === null) return;
+  state.daily.losses += 1;
+  state.daily.pnlPct += parseFloat(pnl) || 0;
+  saveState(); renderDailyPill(); renderSignal();
+  showToast("Loss logged");
+});
+$("logWinBtn").addEventListener("click", () => {
+  const pnl = prompt("P&L % for this win (e.g. 1.2):", "1.0");
+  if (pnl === null) return;
+  state.daily.pnlPct += parseFloat(pnl) || 0;
+  saveState(); renderDailyPill(); renderSignal();
+  showToast("Win logged");
+});
+$("resetDailyBtn").addEventListener("click", () => {
+  state.daily = { date: todayStr(), losses: 0, pnlPct: 0 };
+  saveState(); renderDailyPill(); renderSignal();
+  showToast("Daily counters reset");
+});
+
+// ---- settings ----
+$("balanceInput").addEventListener("input", () => { state.settings.balance = parseFloat($("balanceInput").value) || 0; saveState(); renderSignal(); });
+$("riskInput").addEventListener("input", () => { state.settings.riskPct = parseFloat($("riskInput").value) || 0; saveState(); renderSignal(); });
+$("apiKeyInput").addEventListener("input", () => { state.ai.apiKey = $("apiKeyInput").value.trim(); saveState(); });
+$("modelSelect").addEventListener("change", () => { state.ai.model = $("modelSelect").value; saveState(); });
+$("twelveKeyInput").addEventListener("input", () => { state.live.twelveDataKey = $("twelveKeyInput").value.trim(); saveState(); });
+$("proxyUrlInput").addEventListener("input", () => { state.live.proxyUrl = $("proxyUrlInput").value.trim(); saveState(); });
+
+// ---- AI screenshot scan ----
+let aiPendingResult = null;
+
+function resizeImageToBase64(file, maxDim = 1568, quality = 0.85) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read the file"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Could not decode the image"));
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const scale = maxDim / Math.max(width, height);
+          width = Math.round(width * scale);
+          height = Math.round(height * scale);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+        const base64 = dataUrl.split(",")[1];
+        resolve({ base64, mediaType: "image/jpeg" });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function buildAiTool(instrument) {
+  return {
+    name: "record_chart_analysis",
+    description: `Record the trading zones, directional bias, live confirmation signals, and current price read from a ${instrument.label} chart screenshot, using the Zone Reaction method's zone types.`,
+    input_schema: AI_ANALYSIS_INPUT_SCHEMA,
+  };
+}
+
+const AI_ANALYSIS_INPUT_SCHEMA = {
+    type: "object",
+    properties: {
+      currentPrice: { type: "number", description: "The current/last traded price visible on the chart" },
+      bias: { type: "string", enum: ["bullish", "bearish", "ranging"], description: "Directional lean read from visible structure (higher highs/lows, lower highs/lows, or neither)" },
+      trendStrength: { type: "number", description: "How clean and strong the trend looks, 0-100. 0-30 = choppy/ranging, 30-60 = moderate trend, 60-100 = strong, clean trend with minimal overlap between candles." },
+      zones: {
+        type: "array",
+        description: "Zones visible or inferable on the chart, found by following the numbered procedure exactly",
+        items: {
+          type: "object",
+          properties: {
+            kind: { type: "string", enum: ["OB", "FVG", "S/D", "SESSION"] },
+            direction: { type: "string", enum: ["demand", "supply"], description: "demand = buy-side/support, supply = sell-side/resistance" },
+            low: { type: "number" },
+            high: { type: "number" },
+            label: { type: "string", description: "short label, e.g. 'H1 OB', 'Prev-day High'" },
+            confidence: { type: "string", enum: ["high", "medium", "low"], description: "high = textbook-clear pattern; medium = fits the definition but the chart is a bit ambiguous; low = you're inferring this from a partially obscured or cluttered area — only include low-confidence zones if you'd still mention them to a trader as worth watching" },
+          },
+          required: ["kind", "direction", "low", "high", "label", "confidence"],
+        },
+      },
+      confirmations: {
+        type: "object",
+        description: "Whether the chart currently shows evidence of each live confirmation signal at the nearest zone to price. Default any you're not confident about to false — do not guess.",
+        properties: {
+          sweep: { type: "boolean", description: "A liquidity sweep — price briefly pushed through a prior high/low and reversed" },
+          choch: { type: "boolean", description: "A change of character — a break of the most recent minor swing structure against the prior short-term trend" },
+          fvg: { type: "boolean", description: "A fresh fair value gap (3-candle imbalance) has formed in the direction of the expected reaction" },
+          rejection: { type: "boolean", description: "A decisive rejection candle (long wick, strong close away from the zone) at the zone" },
+        },
+        required: ["sweep", "choch", "fvg", "rejection"],
+      },
+      readConfidence: { type: "string", enum: ["high", "medium", "low"], description: "Your honest overall confidence in this entire reading, given image clarity, chart clutter, and how well-defined the visible structure is" },
+      notes: { type: "string", description: "Any caveats — e.g. price labels were hard to read, timeframe unclear, low confidence on a zone" },
+    },
+    required: ["currentPrice", "bias", "trendStrength", "zones", "confirmations", "readConfidence"],
+};
+
+function buildAiPrompt(instrument, style) {
+  style = style || TRADING_STYLES.day;
+  return `You are reading a screenshot of a ${instrument.label} chart from a trading app (likely MT5). Price is typically quoted with around ${instrument.decimals ?? 2} decimal places (e.g. near ${instrument.placeholder || "the level shown on the chart's price axis"}). The trader has selected the "${style.label}" trading style — ${style.aiFocus}
+
+Follow this exact procedure, in order, before calling the tool. These are mechanical rules, not vibes — apply them the same way every time, the same way you'd apply them if shown this exact chart again.
+
+1. PRICE: Read the current/last price from the right edge of the chart, cross-checked against the visible price-axis labels. Do not guess round numbers — use the axis to interpolate the exact value.
+
+2. IMPULSIVE MOVES: Scan the visible candles for moves that are clearly larger and faster than the surrounding candle-to-candle range — a real expansion/breakout, not normal overlapping chop. These anchor everything below.
+
+3. ORDER BLOCKS: For each impulsive move found in step 2, the order block is the LAST candle of the OPPOSITE color immediately before the move begins (opposite-colored candle before an up-move = demand OB; before a down-move = supply OB). Skip it if price has since fully closed back through and beyond it (already mitigated) — that's not a live zone anymore.
+
+4. FAIR VALUE GAPS: Look for a 3-candle sequence where candle 1's wick and candle 3's wick do NOT overlap, leaving a visible price gap that hasn't since been traded through. That gap is the zone.
+
+5. SUPPLY/DEMAND BASES: Look for a tight, multi-candle consolidation — small overlapping ranges, little net movement — immediately followed by an explosive directional move away from it. The consolidation itself is the zone.
+
+6. SESSION LEVELS: Note prior-day or session high/low reference lines only if the chart itself shows them (e.g. a horizontal line or label) — don't infer these from candles alone.
+
+7. BIAS: Compare the two most recent CLEARLY-formed swing highs and the two most recent clearly-formed swing lows. Both rising → bullish. Both falling → bearish. Anything else (mixed, unclear, too few swings) → ranging.
+
+8. TREND STRENGTH (0-100): How cleanly the recent candles run in one direction with minimal overlap or backtracking. Choppy, overlapping price action scores 0-30. A clean, low-overlap directional run scores 60-100. Use the middle range for anything in between.
+
+9. LIVE CONFIRMATIONS: At the zone nearest to current price only, check independently for: a liquidity sweep (a brief push through a prior high/low that then reverses), a change of character (a break of the most recent minor swing structure against the prior short-term trend), a fresh FVG forming in the reaction direction, and a decisive rejection candle (long wick, strong close away from the zone). Set each true only if you can actually see it — default to false, not a guess.
+
+10. CONFIDENCE: Rate each zone "high" only if it's a textbook-clear match to its definition above, "low" if you're inferring it from a cluttered or ambiguous part of the chart. Set the overall readConfidence honestly the same way — this matters more than getting every marginal zone.
+
+Only include zones you can reasonably support from what's visible; if the chart is ambiguous, a price is hard to read, or you're extrapolating past the visible edge, say so in "notes" rather than inventing precision. Call the record_chart_analysis tool with your findings.`;
+}
+
+async function analyzeScreenshot() {
+  const file = $("aiFileInput").files[0];
+  const statusEl = $("aiStatus");
+  if (!file) { showToast("Choose a screenshot first"); return; }
+  if (!state.ai.apiKey) { showToast("Add your API key in Settings first"); return; }
+
+  $("aiAnalyzeBtn").disabled = true;
+  $("aiAnalyzeBtn").classList.add("loading");
+  statusEl.textContent = "Reading image…";
+  $("aiResultWrap").style.display = "none";
+
+  const instrument = getInstrumentById(state.instrument);
+  const style = currentTradingStyle();
+  const thorough = $("aiThorough").checked;
+  const passCount = thorough ? 3 : 1;
+
+  try {
+    const { base64, mediaType } = await resizeImageToBase64(file);
+    const results = [];
+    for (let i = 0; i < passCount; i++) {
+      statusEl.textContent = passCount > 1
+        ? `Analyzing with ${state.ai.model} (pass ${i + 1}/${passCount})…`
+        : `Analyzing with ${state.ai.model}…`;
+      results.push(await runSingleAnalysis(instrument, style, base64, mediaType));
+    }
+    if (passCount > 1) statusEl.textContent = "Reconciling reads…";
+    const result = passCount > 1 ? reconcileAiResults(results) : results[0];
+
+    aiPendingResult = result;
+    statusEl.textContent = "";
+    renderAiResult(result, instrument);
+  } catch (e) {
+    statusEl.textContent = "Couldn't complete the analysis: " + e.message;
+  } finally {
+    $("aiAnalyzeBtn").disabled = false;
+    $("aiAnalyzeBtn").classList.remove("loading");
+  }
+}
+
+async function runSingleAnalysis(instrument, style, base64, mediaType) {
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "x-api-key": state.ai.apiKey,
+      "anthropic-version": "2023-06-01",
+      "anthropic-dangerous-direct-browser-access": "true",
+    },
+    body: JSON.stringify({
+      model: state.ai.model,
+      max_tokens: 1500,
+      temperature: 0,
+      tools: [buildAiTool(instrument)],
+      tool_choice: { type: "tool", name: "record_chart_analysis" },
+      messages: [{
+        role: "user",
+        content: [
+          { type: "image", source: { type: "base64", media_type: mediaType, data: base64 } },
+          { type: "text", text: buildAiPrompt(instrument, style) },
+        ],
+      }],
+    }),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    let msg = `Request failed (${res.status}).`;
+    if (res.status === 401) msg = "That API key was rejected — check it in Settings.";
+    else if (res.status === 429) msg = "Rate limited — wait a moment and try again.";
+    throw new Error(msg + (errText ? " " + errText.slice(0, 200) : ""));
+  }
+
+  const data = await res.json();
+  const toolUse = (data.content || []).find(b => b.type === "tool_use");
+  if (!toolUse) throw new Error("Claude didn't return structured data — try again.");
+  return toolUse.input;
+}
+
+// ---- cross-check reconciliation for "Thorough scan" mode ----
+function medianOf(nums) {
+  const sorted = [...nums].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+function majorityVote(values, fallback) {
+  const counts = {};
+  values.forEach(v => { if (v) counts[v] = (counts[v] || 0) + 1; });
+  let best = fallback, bestCount = 0;
+  Object.keys(counts).forEach(k => { if (counts[k] > bestCount) { best = k; bestCount = counts[k]; } });
+  return best;
+}
+function majorityBool(values) {
+  return values.filter(Boolean).length * 2 >= values.length;
+}
+function zonesRoughlyMatch(a, b) {
+  if (a.direction !== b.direction) return false;
+  const midA = (a.low + a.high) / 2, midB = (b.low + b.high) / 2;
+  const tol = Math.max(Math.abs(midA), Math.abs(midB), 1) * 0.004;
+  return Math.abs(midA - midB) <= tol;
+}
+function reconcileZones(allZoneLists) {
+  const n = allZoneLists.length;
+  const flat = [];
+  allZoneLists.forEach((zones, passIdx) => {
+    (Array.isArray(zones) ? zones : []).forEach(z => {
+      const low = Number(z.low), high = Number(z.high);
+      if (Number.isNaN(low) || Number.isNaN(high) || low >= high) return;
+      flat.push({ ...z, low, high, _pass: passIdx });
+    });
+  });
+  const groups = [];
+  flat.forEach(z => {
+    const group = groups.find(g => zonesRoughlyMatch(g.members[0], z));
+    if (group) group.members.push(z); else groups.push({ members: [z] });
+  });
+  const kept = [];
+  let droppedCount = 0;
+  const majority = Math.ceil(n / 2);
+  groups.forEach(g => {
+    const passesRepresented = new Set(g.members.map(m => m._pass)).size;
+    const avgLow = g.members.reduce((s, m) => s + m.low, 0) / g.members.length;
+    const avgHigh = g.members.reduce((s, m) => s + m.high, 0) / g.members.length;
+    const kindCounts = {};
+    g.members.forEach(m => { kindCounts[m.kind] = (kindCounts[m.kind] || 0) + 1; });
+    const kind = Object.keys(kindCounts).sort((a, b) => kindCounts[b] - kindCounts[a])[0] || "OB";
+    const zone = {
+      kind, direction: g.members[0].direction, low: avgLow, high: avgHigh,
+      label: g.members[0].label || kind,
+      confidence: passesRepresented === n ? "high" : "medium",
+    };
+    if (passesRepresented >= majority) kept.push(zone); else droppedCount++;
+  });
+  return { kept, droppedCount };
+}
+function reconcileAiResults(results) {
+  const n = results.length;
+  const bias = majorityVote(results.map(r => r.bias), results[0].bias);
+  const prices = results.map(r => Number(r.currentPrice)).filter(x => !Number.isNaN(x));
+  const currentPrice = prices.length ? medianOf(prices) : null;
+  const trendStrength = Math.round(results.reduce((s, r) => s + (Number(r.trendStrength) || 0), 0) / n);
+  const confirmations = {
+    sweep: majorityBool(results.map(r => !!(r.confirmations && r.confirmations.sweep))),
+    choch: majorityBool(results.map(r => !!(r.confirmations && r.confirmations.choch))),
+    fvg: majorityBool(results.map(r => !!(r.confirmations && r.confirmations.fvg))),
+    rejection: majorityBool(results.map(r => !!(r.confirmations && r.confirmations.rejection))),
+  };
+  const readConfidence = majorityVote(results.map(r => r.readConfidence), "medium");
+  const { kept, droppedCount } = reconcileZones(results.map(r => r.zones));
+  const notesParts = [
+    `Cross-checked ${n} reads: kept ${kept.length} zone(s) that agreed across at least ${Math.ceil(n / 2)} of ${n} scans` +
+    (droppedCount ? `, dropped ${droppedCount} zone(s) seen in only one scan.` : "."),
+  ];
+  const uniqueNotes = [...new Set(results.map(r => r.notes).filter(Boolean))];
+  notesParts.push(...uniqueNotes);
+  return {
+    currentPrice, bias, trendStrength, zones: kept, confirmations, readConfidence,
+    notes: notesParts.join(" "), _thorough: true, _passCount: n,
+  };
+}
+
+function renderAiResult(result, instrument) {
+  const zones = Array.isArray(result.zones) ? result.zones : [];
+  const cf = result.confirmations || {};
+  const cfLabels = { sweep: "Sweep", choch: "CHoCH", fvg: "FVG", rejection: "Rejection" };
+  const cfChips = Object.keys(cfLabels).map(k =>
+    `<span class="badge" style="opacity:${cf[k] ? 1 : 0.35}">${cf[k] ? "✓" : "✗"} ${cfLabels[k]}</span>`
+  ).join(" ");
+  const confBadge = result.readConfidence
+    ? `<span class="badge" style="border-color:rgba(34,224,255,0.4); color:var(--neon-blue)">Confidence: ${escapeHtml(result.readConfidence)}</span>` : "";
+  const thoroughBadge = result._thorough
+    ? `<span class="badge" style="border-color:rgba(57,255,157,0.4); color:var(--neon-green)">Cross-checked ×${result._passCount}</span>` : "";
+  $("aiResultSummary").innerHTML = `Bias: <b>${escapeHtml(result.bias || "unknown")}</b> · Price: <b>${result.currentPrice ?? "?"}</b> · Strength: <b>${typeof result.trendStrength === "number" ? result.trendStrength : "?"}%</b> · ${zones.length} zone(s) found` +
+    `<div class="badge-row" style="margin-top:6px">${cfChips}${confBadge}${thoroughBadge}</div>` +
+    (result.notes ? `<div class="hint" style="margin-top:6px">${escapeHtml(result.notes)}</div>` : "");
+  $("aiZonePreview").innerHTML = zones.map(z => `
+    <div class="zone-chip ${z.direction === "supply" ? "supply" : "demand"}">
+      <span class="dir-badge">${z.direction === "supply" ? "Sell" : "Buy"}</span>
+      <div class="info">
+        <div class="range">${Number(z.low).toFixed(instrument.decimals ?? 2)} – ${Number(z.high).toFixed(instrument.decimals ?? 2)}</div>
+        <div class="label">${escapeHtml(z.label || z.kind)} · ${escapeHtml(z.kind || "")}${z.confidence ? " · " + escapeHtml(z.confidence) + " confidence" : ""}</div>
+      </div>
+    </div>
+  `).join("");
+  $("aiResultWrap").style.display = "";
+}
+
+$("aiFileInput").addEventListener("change", () => {
+  const file = $("aiFileInput").files[0];
+  if (!file) { $("aiPreviewWrap").style.display = "none"; return; }
+  const url = URL.createObjectURL(file);
+  $("aiPreview").src = url;
+  $("aiPreviewWrap").style.display = "";
+  $("aiResultWrap").style.display = "none";
+  aiPendingResult = null;
+});
+
+$("aiAnalyzeBtn").addEventListener("click", analyzeScreenshot);
+
+$("aiApplyBtn").addEventListener("click", () => {
+  if (!aiPendingResult) return;
+  const zones = Array.isArray(aiPendingResult.zones) ? aiPendingResult.zones : [];
+  const instState = getInstrumentState(state.instrument);
+  let added = 0;
+  zones.forEach(z => {
+    const low = Number(z.low), high = Number(z.high);
+    if (Number.isNaN(low) || Number.isNaN(high) || low >= high) return;
+    const confSuffix = z.confidence && z.confidence !== "high" ? ` (${z.confidence} confidence)` : "";
+    state.zones.push({
+      instrument: state.instrument,
+      kind: ["OB", "FVG", "S/D", "SESSION"].includes(z.kind) ? z.kind : "OB",
+      direction: z.direction === "supply" ? "supply" : "demand",
+      low, high,
+      label: "AI: " + (z.label || z.kind || "zone") + confSuffix,
+    });
+    added++;
+  });
+  if (aiPendingResult.bias && ["bullish", "bearish", "ranging"].includes(aiPendingResult.bias)) {
+    instState.bias = aiPendingResult.bias;
+  }
+  if (typeof aiPendingResult.currentPrice === "number" && !Number.isNaN(aiPendingResult.currentPrice)) {
+    instState.price = aiPendingResult.currentPrice;
+  }
+  if (typeof aiPendingResult.trendStrength === "number" && !Number.isNaN(aiPendingResult.trendStrength)) {
+    instState.strength = Math.max(0, Math.min(100, Math.round(aiPendingResult.trendStrength)));
+  }
+  if (aiPendingResult.confirmations && typeof aiPendingResult.confirmations === "object") {
+    ["sweep", "choch", "fvg", "rejection"].forEach(k => {
+      instState.confirmations[k] = !!aiPendingResult.confirmations[k];
+    });
+  }
+  renderMarketRead(instState);
+  renderConfirmChips(instState.confirmations);
+  saveState(); renderZoneList(); renderSignal();
+  showToast(`Added ${added} zone(s) from the screenshot`);
+  $("aiResultWrap").style.display = "none";
+  aiPendingResult = null;
+  $("aiFileInput").value = "";
+  $("aiPreviewWrap").style.display = "none";
+});
+
+$("aiDiscardBtn").addEventListener("click", () => {
+  aiPendingResult = null;
+  $("aiResultWrap").style.display = "none";
+});
+
+// ---- zones tab ----
+$("detectZonesBtn").addEventListener("click", () => {
+  const bars = parseOHLC($("ohlcPaste").value);
+  const tf = $("ohlcTf").value.trim() || "H1";
+  const resultEl = $("detectResult");
+  if (bars.length < 10) { resultEl.textContent = "Paste at least ~10 candles to detect anything reliably."; return; }
+  const obs = detectOB(bars, tf);
+  const fvgs = detectFVG(bars, tf);
+  const bias = determineBias(bars);
+  const strength = estimateTrendStrength(bars);
+  const lastClose = bars[bars.length - 1].c;
+  obs.forEach(z => state.zones.push({ ...z, instrument: state.instrument }));
+  fvgs.forEach(z => state.zones.push({ ...z, instrument: state.instrument }));
+  const instState = getInstrumentState(state.instrument);
+  instState.bias = bias;
+  instState.strength = strength;
+  instState.price = lastClose;
+  renderMarketRead(instState);
+  saveState(); renderZoneList(); renderSignal();
+  resultEl.textContent = `Found ${obs.length} order block(s), ${fvgs.length} FVG(s). Bias read as ${bias}, trend strength ~${strength}% (rough estimate), price set to last close ${lastClose}.`;
+  $("ohlcPaste").value = "";
+  showToast("Zones + market read updated from pasted data");
+});
+
+$("clearZonesBtn").addEventListener("click", () => {
+  const instrument = getInstrumentById(state.instrument);
+  if (!confirm(`Remove all marked zones for ${instrument.label}? (Other instruments' zones are kept.)`)) return;
+  state.zones = state.zones.filter(z => z.instrument !== state.instrument);
+  saveState(); renderZoneList(); renderSignal();
+});
+
+// ---- custom instruments ----
+$("addInstrumentBtn").addEventListener("click", () => {
+  const label = $("instLabel").value.trim();
+  const contractSize = parseFloat($("instContractSize").value);
+  const bufferSmall = parseFloat($("instBufferSmall").value);
+  const bufferLarge = parseFloat($("instBufferLarge").value);
+  const decimals = parseInt($("instDecimals").value, 10);
+  if (!label || !(contractSize > 0) || !(bufferSmall > 0) || !(bufferLarge > 0)) {
+    showToast("Fill in label, contract size, and both SL buffers"); return;
+  }
+  const id = "custom_" + label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") + "_" + Math.random().toString(36).slice(2, 6);
+  state.customInstruments.push({
+    id, label, contractSize, bufferSmall, bufferLarge,
+    decimals: Number.isFinite(decimals) && decimals >= 0 ? decimals : 2,
+    unit: "lots", placeholder: "",
+  });
+  saveState(); renderInstrumentsSettings(); renderInstrumentSelect();
+  $("instLabel").value = ""; $("instContractSize").value = ""; $("instBufferSmall").value = ""; $("instBufferLarge").value = ""; $("instDecimals").value = "";
+  showToast("Instrument added — pick it from the dropdown up top to use it");
+});
+
+// =====================================================================
+// Live Watch — polls a free live-data source on a timer and runs the exact
+// same deterministic zone-detect + confirmation engine used above, on live
+// candles instead of a pasted/AI-read chart. Only ever alerts on a genuine
+// CONFIRMED reaction (same strict/flexible rules) — never a prediction.
+// Foreground-only: runs via setInterval, which iOS pauses once the app is
+// backgrounded or the phone is locked. See the Live tab's own disclosure.
+// =====================================================================
+// Per-source-type polling cadence. Binance has no meaningful daily cap, so crypto checks
+// fast. Twelve Data's free tier is 800 requests/day (2 requests per check) — checking
+// several forex pairs every 60s would burn the whole day's quota in under two hours, so
+// forex is checked far less often. See the Live tab's own hint for the same explanation.
+const LIVE_INTERVAL_MS = { binance: 60000, twelvedata: 8 * 60000 };
+const LIVE_TICK_MS = 30000; // master heartbeat — just checks who's due, doesn't itself fetch anything
+const LIVE_STALE_MS = 15 * 60000; // bigger than the slowest cadence (forex), so mid-cycle isn't mistaken for "closed"
+const LIVE_LOG_MAX = 30;
+let liveTimer = null;
+const liveBusySet = new Set(); // instrument IDs currently mid-fetch, so a slow poll can't overlap itself
+
+function liveInstruments() {
+  return getAllInstruments().filter(i => i.liveSource);
+}
+
+async function fetchBinanceBars(symbol, interval, limit) {
+  const url = `https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(symbol)}&interval=${interval}&limit=${limit}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Binance error ${res.status}`);
+  const data = await res.json();
+  if (!Array.isArray(data)) throw new Error("Binance returned unexpected data.");
+  return data.map(k => ({ o: parseFloat(k[1]), h: parseFloat(k[2]), l: parseFloat(k[3]), c: parseFloat(k[4]) }));
+}
+
+async function fetchTwelveDataBars(symbol, interval, outputsize) {
+  const apiKey = state.live.twelveDataKey;
+  const proxyUrl = state.live.proxyUrl;
+  let url;
+  if (proxyUrl) {
+    url = `${proxyUrl.replace(/\/+$/, "")}/time_series?symbol=${encodeURIComponent(symbol)}&interval=${interval}&outputsize=${outputsize}`;
+  } else {
+    if (!apiKey) throw new Error("No Twelve Data API key set (Settings > Live data), and no proxy URL configured.");
+    url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(symbol)}&interval=${interval}&outputsize=${outputsize}&apikey=${encodeURIComponent(apiKey)}`;
+  }
+  let res;
+  try {
+    res = await fetch(url);
+  } catch (e) {
+    throw new Error("Direct Twelve Data call blocked (likely CORS). See Settings > Live data > \"If forex shows a blocked error\".");
+  }
+  if (!res.ok) throw new Error(`Twelve Data error ${res.status}`);
+  const data = await res.json();
+  if (data.status === "error" || !Array.isArray(data.values)) {
+    throw new Error(data.message || "Twelve Data returned no data — check the symbol and API key.");
+  }
+  // Twelve Data returns newest-first; our detectors expect oldest-first, most recent last.
+  return data.values.slice().reverse().map(v => ({
+    o: parseFloat(v.open), h: parseFloat(v.high), l: parseFloat(v.low), c: parseFloat(v.close),
+  }));
+}
+
+async function fetchLiveBars(instrument, interval, count) {
+  const src = instrument.liveSource;
+  if (!src) throw new Error("No live data source wired up for this instrument yet.");
+  if (src.type === "binance") return fetchBinanceBars(src.symbol, interval, count);
+  if (src.type === "twelvedata") {
+    const tdInterval = interval === "1h" ? "1h" : "1min";
+    return fetchTwelveDataBars(src.symbol, tdInterval, count);
+  }
+  throw new Error("Unknown live data source type.");
+}
+
+// One check: fetch H1 (structure/zones/bias) + M1 (confirmation) candles, run the same
+// clusterZones/chooseConfirmationMode/generateSignal pipeline as everywhere else in the app.
+async function pollLiveOnce(instId) {
+  const instrument = getInstrumentById(instId);
+  const [h1Bars, m1Bars] = await Promise.all([
+    fetchLiveBars(instrument, "1h", 120),
+    fetchLiveBars(instrument, "1m", 60),
+  ]);
+  if (h1Bars.length < 10 || !m1Bars.length) throw new Error("Not enough candles returned to detect anything reliably.");
+
+  const obs = detectOB(h1Bars, "H1");
+  const fvgs = detectFVG(h1Bars, "H1");
+  const zones = obs.concat(fvgs);
+  const clusters = clusterZones(zones);
+  const bias = determineBias(h1Bars);
+  const strength = estimateTrendStrength(h1Bars);
+  const price = h1Bars[h1Bars.length - 1].c;
+
+  const touching = clusters.filter(c => priceInZone(price, c)).sort((a, b) => clusterConfluence(b) - clusterConfluence(a));
+  const confirmations = { sweep: false, choch: false, fvg: false, rejection: false };
+  if (touching.length) {
+    const cluster = touching[0];
+    confirmations.sweep = detectSweep(m1Bars, cluster);
+    confirmations.choch = detectCHoCH(m1Bars, cluster.direction);
+    confirmations.fvg = detectLTFFvgForming(m1Bars);
+    confirmations.rejection = detectRejection(m1Bars, cluster);
+  }
+
+  const style = getTradingStyle(getInstrumentState(instId).tradingStyle || "day");
+  const sig = generateSignal(price, clusters, bias, strength, confirmations, state.settings.balance, state.settings.riskPct, instrument, style);
+  return { sig, price, bias, strength, zoneCount: zones.length, decimals: instrument.decimals ?? 2 };
+}
+
+function liveSignatureFor(sig) {
+  // Identifies "this exact setup" so we don't re-notify every 60s while it's still sitting there.
+  return `${sig.direction}|${sig.entry}|${sig.stop}|${sig.target}`;
+}
+
+function pushLiveLog(entry) {
+  state.live.log.unshift({ ts: Date.now(), ...entry });
+  state.live.log = state.live.log.slice(0, LIVE_LOG_MAX);
+  saveState();
+  renderLiveLog();
+}
+
+function notifyLiveSignal(instrument, sig) {
+  const title = `${instrument.label}: ${sig.direction} confirmed`;
+  const body = `Entry ${sig.entry} · Stop ${sig.stop} · Target ${sig.target} · 1:${sig.rr}R · ${sig.lotSize} lots`;
+  if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+    try { new Notification(title, { body }); } catch (e) { /* ignore */ }
+  }
+  if (navigator.vibrate) { try { navigator.vibrate([200, 100, 200]); } catch (e) { /* ignore */ } }
+  showToast(title);
+}
+
+// Polls + logs exactly one instrument. Called per due instrument from watchTick(), so
+// several instruments (e.g. all 4 forex majors) can be in flight at once without blocking
+// each other, while each individually respects its own busy/cadence bookkeeping.
+async function pollAndLogInstrument(instId) {
+  const instrument = getInstrumentById(instId);
+  const intervalMs = LIVE_INTERVAL_MS[instrument.liveSource && instrument.liveSource.type] || LIVE_INTERVAL_MS.binance;
+  try {
+    const { sig, price, bias, decimals } = await pollLiveOnce(instId);
+    const now = Date.now();
+    state.live.lastCheck[instId] = now;
+    state.live.nextCheckAt[instId] = now + intervalMs;
+    if (sig.enter) {
+      const key = liveSignatureFor(sig);
+      const fired = state.live.firedKeys[instId];
+      const isNew = !fired || fired.key !== key || fired.date !== todayStr();
+      pushLiveLog({
+        instId, type: "signal", price,
+        note: `${sig.direction} confirmed — entry ${sig.entry}, stop ${sig.stop}, target ${sig.target}, 1:${sig.rr}R, ${sig.lotSize} lots`,
+      });
+      if (isNew) {
+        state.live.firedKeys[instId] = { key, date: todayStr() };
+        notifyLiveSignal(instrument, sig);
+      }
+    } else {
+      const note = sig.notes || (sig.pendingPlanReason ? sig.pendingPlanReason : "Watching — no confirmed reaction yet.");
+      pushLiveLog({ instId, type: "check", price, note: `Bias ${bias} · price ${price.toFixed(decimals)} · ${note}` });
+    }
+  } catch (e) {
+    state.live.nextCheckAt[instId] = Date.now() + intervalMs;
+    pushLiveLog({ instId, type: "error", note: e.message || String(e) });
+  }
+  saveState();
+  renderLiveStatus();
+}
+
+// Master heartbeat: every LIVE_TICK_MS, check which watched instruments are due (per their
+// own cadence) and poll only those, concurrently. This is what lets crypto stay near-live
+// while forex checks far less often, off a single timer.
+async function watchTick() {
+  if (!state.live.on || !state.live.watching.length) return;
+  const now = Date.now();
+  const due = state.live.watching.filter(id => !liveBusySet.has(id) && (!state.live.nextCheckAt[id] || now >= state.live.nextCheckAt[id]));
+  if (!due.length) return;
+  await Promise.all(due.map(async id => {
+    liveBusySet.add(id);
+    try { await pollAndLogInstrument(id); } finally { liveBusySet.delete(id); }
+  }));
+}
+
+function startWatching(instIds) {
+  const list = (Array.isArray(instIds) ? instIds : [instIds]).filter(Boolean);
+  if (!list.length) return;
+  state.live.watching = list;
+  state.live.on = true;
+  state.live.startedAt = Date.now();
+  // Stagger first-checks a few seconds apart so several pairs don't all fire in the same instant.
+  list.forEach((id, i) => { state.live.nextCheckAt[id] = Date.now() + i * 4000; });
+  saveState();
+  if (liveTimer) clearInterval(liveTimer);
+  watchTick();
+  liveTimer = setInterval(watchTick, LIVE_TICK_MS);
+  renderLiveStatus();
+}
+
+function stopWatching() {
+  state.live.on = false;
+  saveState();
+  if (liveTimer) { clearInterval(liveTimer); liveTimer = null; }
+  renderLiveStatus();
+}
+
+function renderLiveInstrumentChecklist() {
+  const el = $("liveInstrumentChecklist");
+  if (!el) return;
+  const options = liveInstruments();
+  el.innerHTML = options.map(i => {
+    const cadence = (i.liveSource.type === "binance") ? "~60s" : "~8 min";
+    const checked = state.live.watching.includes(i.id) ? "checked" : "";
+    const disabled = state.live.on ? "disabled" : "";
+    return `
+      <label class="live-check-item">
+        <input type="checkbox" data-inst="${i.id}" ${checked} ${disabled}>
+        <span>${escapeHtml(i.label)}</span>
+        <span class="live-cadence">${cadence}</span>
+      </label>`;
+  }).join("");
+}
+
+function renderLiveStatus() {
+  const dot = $("liveStatusDot");
+  const text = $("liveStatusText");
+  const btn = $("liveToggleBtn");
+  if (!dot || !text || !btn) return;
+  dot.classList.remove("watching", "error");
+  if (state.live.on && state.live.watching.length) {
+    const hasError = state.live.log[0] && state.live.log[0].type === "error";
+    dot.classList.add(hasError ? "error" : "watching");
+    const lines = state.live.watching.map(id => {
+      const instrument = getInstrumentById(id);
+      const last = state.live.lastCheck[id];
+      const lastText = last ? `checked ${new Date(last).toLocaleTimeString()}` : "checking now…";
+      return `${escapeHtml(instrument.label)} — ${lastText}`;
+    });
+    text.innerHTML = lines.join("<br>");
+    btn.textContent = "Stop watching";
+    btn.classList.remove("primary"); btn.classList.add("danger");
+  } else {
+    text.textContent = "Not watching.";
+    btn.textContent = "Start watching selected";
+    btn.classList.remove("danger"); btn.classList.add("primary");
+  }
+}
+
+function renderLiveLog() {
+  const el = $("liveLog");
+  if (!el) return;
+  if (!state.live.log.length) {
+    el.innerHTML = '<div class="empty">Nothing yet — tap "Start watching" above.</div>';
+    return;
+  }
+  el.innerHTML = state.live.log.map(l => {
+    const instrument = getInstrumentById(l.instId);
+    const time = new Date(l.ts).toLocaleTimeString();
+    return `
+      <div class="log-item ${l.type}">
+        <div class="log-top"><span>${escapeHtml(instrument.label)}</span><span>${time}</span></div>
+        <div class="log-note">${escapeHtml(l.note)}</div>
+      </div>`;
+  }).join("");
+}
+
+function renderLiveTab() {
+  renderLiveInstrumentChecklist();
+  renderLiveStatus();
+  renderLiveLog();
+}
+
+$("liveInstrumentChecklist") && $("liveInstrumentChecklist").addEventListener("change", (e) => {
+  const cb = e.target.closest("input[type=checkbox]");
+  if (!cb) return;
+  const set = new Set(state.live.watching);
+  if (cb.checked) set.add(cb.dataset.inst); else set.delete(cb.dataset.inst);
+  state.live.watching = [...set];
+  saveState();
+});
+
+$("liveToggleBtn") && $("liveToggleBtn").addEventListener("click", () => {
+  if (state.live.on) {
+    stopWatching();
+  } else {
+    if (!state.live.watching.length) { showToast("Pick at least one instrument to watch"); return; }
+    startWatching(state.live.watching);
+  }
+  renderLiveInstrumentChecklist();
+});
+
+$("liveNotifyBtn") && $("liveNotifyBtn").addEventListener("click", async () => {
+  if (typeof Notification === "undefined") { showToast("Notifications aren't supported in this browser"); return; }
+  const perm = await Notification.requestPermission();
+  showToast(perm === "granted" ? "Alerts enabled" : "Alerts not enabled — you'll still see in-app toasts while watching");
+});
+
+// =====================================================================
+// Init
+// =====================================================================
+function init() {
+  renderSettings();
+  renderInstrumentsSettings();
+  renderInstrumentSelect();
+  renderDailyPill();
+  reflectInstrumentUI(state.instrument);
+  renderZoneList();
+  renderSignal();
+
+  // Resume live watching across a page reload, but only if it was genuinely still
+  // running recently — otherwise the app was actually closed and it wasn't watching
+  // anything in the meantime, so don't claim it was.
+  if (state.live.on && state.live.watching.length) {
+    const checks = state.live.watching.map(id => state.live.lastCheck[id]).filter(Boolean);
+    const mostRecent = checks.length ? Math.max(...checks) : 0;
+    const stale = !mostRecent || (Date.now() - mostRecent) > LIVE_STALE_MS;
+    if (stale) {
+      state.live.on = false;
+      saveState();
+      showToast("Live watch had stopped since the app was closed — tap Start to resume");
+    } else {
+      startWatching(state.live.watching);
+    }
+  }
+  renderLiveTab();
+}
+init();
+</script>
+</body>
+</html>
